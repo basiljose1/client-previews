@@ -164,6 +164,7 @@
     .spinner { animation-duration: 2s; }
   }
 </style>
+<script src="https://unpkg.com/lucide@latest"></script>
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"client_category":"Accounting firm","client_name":"FinBooks Matrix Private Limited","lead_id":"LEAD-WOPSJ0IC"});window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 (function(){
 var dl=window.dataLayer=window.dataLayer||[];
@@ -191,7 +192,7 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
 <!-- Trust bar -->
 <div class="bg-surface border-b border-line text-sm">
   <div class="wrap py-2 flex flex-col lg:flex-row lg:items-center gap-x-8 gap-y-1">
-    <p class="flex items-start gap-2 lg:flex-1 min-w-0"><i data-lucide="map-pin" class="w-4 h-4 mt-1 flex-none text-accent" aria-hidden="true"></i><span>1st Floor, FinBooks Matrix Private Limited, PJ Arcade, College Road, Kizhakkekara, Muvattupuzha, Keralam 686661</span></p>
+    <p class="hidden md:flex items-start gap-2 lg:flex-1 min-w-0"><i data-lucide="map-pin" class="w-4 h-4 mt-1 flex-none text-accent" aria-hidden="true"></i><span>1st Floor, FinBooks Matrix Private Limited, PJ Arcade, College Road, Kizhakkekara, Muvattupuzha, Keralam 686661</span></p>
     <div class="flex flex-wrap items-center gap-x-8">
       <p class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 flex-none text-accent" aria-hidden="true"></i><span>Mon–Sat 9:30 AM–5:30 PM, Sun closed</span></p>
       <a href="tel:+917736317773" class="flex items-center gap-2 font-semibold py-2 hover:text-accent"><i data-lucide="phone" class="w-4 h-4 flex-none text-accent" aria-hidden="true"></i>+91 77363 17773</a>
@@ -241,7 +242,6 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
           <button type="button" class="btn btn-primary" data-agent-trigger aria-haspopup="dialog">Find My Plan</button>
           <a href="tel:+917736317773" class="btn btn-line"><i data-lucide="phone" class="w-4 h-4" aria-hidden="true"></i>Call Now</a>
         </div>
-        <p class="mt-7 inline-flex items-center gap-2 text-sm font-medium bg-surface border border-line rounded-xl px-3 py-2"><i data-lucide="star" class="w-4 h-4 flex-none text-accent fill-current" aria-hidden="true"></i>5 rating across 1+ Google reviews</p>
       </div>
 
       <!-- Plan finder -->
@@ -377,16 +377,6 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-14">
       <div class="lg:col-span-7 min-w-0">
         <h2 id="trust-h" class="h h2 max-w-[18ch]">An accountant you can walk in and talk to</h2>
-        <div class="mt-7 flex items-center gap-4">
-          <span class="h text-5xl">5</span>
-          <div>
-            <div class="flex gap-1 text-accent" aria-hidden="true">
-              <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
-            </div>
-            <p class="text-soft text-sm mt-1">Google rating, from 1 review</p>
-          </div>
-        </div>
-
         <p class="mt-10 text-sm font-semibold text-accent">Sample reviews - replaced with your real Google reviews at launch</p>
         <div class="mt-2 divide-y divide-[color:var(--border)] border-y border-line">
           <figure class="py-6">
@@ -549,6 +539,15 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
   function measure() {
     document.documentElement.style.setProperty('--banner-h', banner.offsetHeight + 'px');
     document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  }
+  /* Phones: keep the first screen clear, show the banner and launcher once the main button has scrolled away */
+  const phone = window.matchMedia('(max-width: 767px)'), heroBtn = $('main [data-agent-trigger]'), launch = $('#launcher');
+  let passed = false;
+  function layers() { banner.hidden = launch.hidden = phone.matches && !passed; measure(); }
+  if ('IntersectionObserver' in window && heroBtn) {
+    new IntersectionObserver(([e]) => { passed = !e.isIntersecting && e.boundingClientRect.top < 0; layers(); }).observe(heroBtn);
+    phone.addEventListener('change', layers);
+    layers();
   }
   measure();
   window.addEventListener('resize', measure);
