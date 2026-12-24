@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinBooks Matrix Private Limited | Accounting firm in Muvattupuzha</title>
+<meta name="description" content="FinBooks Matrix Private Limited is an accounting firm in Muvattupuzha for bookkeeping, GST, income tax, payroll and company compliance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { bg: 'var(--bg)', surface: 'var(--surface)', ink: 'var(--text)', accent: 'var(--accent)', line: 'var(--border)', soft: 'var(--text-soft)', tint: 'var(--accent-tint)' },
+      fontFamily: { head: ['"Plus Jakarta Sans"', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+    } }
+  };
+</script>
+<style>
+  :root {
+    --bg: #F9FAFB;
+    --surface: #FFFFFF;
+    --text: #111827;
+    --accent: #4F46E5;
+    --border: rgba(17, 24, 39, 0.08);
+    --text-soft: rgba(17, 24, 39, 0.74);
+    --accent-tint: rgba(79, 70, 229, 0.07);
+    --accent-tint-2: rgba(79, 70, 229, 0.18);
+    --banner-h: 72px;
+    --bar-h: 0px;
+  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body.page {
+    background: var(--bg); color: var(--text);
+    font-family: Inter, sans-serif; line-height: 1.6;
+    padding-bottom: calc(var(--banner-h) + var(--bar-h));
+  }
+  [hidden] { display: none !important; }
+  .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+  .section { padding-block: 80px; }
+  .h { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+  .h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.06; }
+  .h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+  .glass { background: var(--surface); border: 1px solid var(--border); }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .glass.panel { background: rgba(255, 255, 255, 0.92); }
+    .site-header { background: rgba(249, 250, 251, 0.82); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+  }
+  .site-header { background-color: var(--bg); border-bottom: 1px solid var(--border); }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header { background-color: rgba(249, 250, 251, 0.82); }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 11px 20px; border-radius: 12px; border: 1px solid transparent;
+    font-weight: 600; font-size: 1rem; line-height: 1.3; text-align: center; cursor: pointer;
+    transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .btn-primary { background: var(--accent); color: var(--surface); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+  .btn-primary:disabled { opacity: .7; cursor: progress; }
+  .btn-line { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-line:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-sm { min-height: 44px; padding: 9px 16px; font-size: .9rem; }
+  .icon-btn { width: 44px; height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: border-color .2s, color .2s; }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .page a:focus-visible, .page button:focus-visible, .page input:focus-visible, .page [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .on-dark:focus-visible { outline-color: var(--surface) !important; }
+  .quiet-focus:focus, .page .quiet-focus:focus-visible { outline: none; }
+
+  .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: .95rem; transition: color .2s; }
+  .nav-link:hover { color: var(--accent); }
+
+  /* Ruled ledger paper behind the hero */
+  .ledger { position: relative; isolation: isolate; overflow: hidden; }
+  .ledger::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: repeating-linear-gradient(to bottom, transparent 0 39px, var(--border) 39px 40px);
+    -webkit-mask-image: linear-gradient(to right, transparent 35%, #000 75%);
+    mask-image: linear-gradient(to right, transparent 35%, #000 75%);
+  }
+  .ledger::after {
+    content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: 27%;
+    background: var(--accent-tint); border-left: 1px solid var(--accent-tint-2);
+  }
+
+  /* Plan finder */
+  .opt { position: relative; display: block; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .opt span { display: flex; align-items: center; min-height: 46px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: .94rem; font-weight: 500; line-height: 1.3; transition: border-color .2s, background-color .2s, color .2s; }
+  .opt:hover span { border-color: var(--accent); }
+  .opt input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent); }
+  .opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .step { height: 4px; flex: 1; border-radius: 4px; background: var(--accent-tint-2); transition: background-color .25s; }
+  .step.on { background: var(--accent); }
+  .fade { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Services */
+  .bento { display: grid; gap: 16px; }
+  .tile { display: flex; flex-direction: column; padding: 26px; transition: border-color .25s; min-width: 0; }
+  .tile:hover { border-color: var(--accent); }
+  .tile .ico { color: var(--accent); width: 28px; height: 28px; stroke-width: 1.6; }
+  .tile h3 { font-size: 1.25rem; margin-top: 18px; line-height: 1.25; }
+  .tile p { color: var(--text-soft); margin-top: 8px; }
+  .more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: auto; padding-top: 10px; align-self: flex-start; color: var(--accent); font-weight: 600; font-size: .95rem; }
+  .more:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .tile-tint { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+  .bar { display: block; height: 10px; border-radius: 4px; background: var(--accent-tint-2); }
+  .bar.total { background: var(--accent); width: 100%; }
+
+  .field { width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; }
+  .field::placeholder { color: rgba(17, 24, 39, 0.62); opacity: 1; }
+  .field:focus { border-color: var(--accent); }
+  .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .4); border-top-color: var(--surface); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #quote-section { scroll-margin-top: 64px; }
+
+  /* Fixed layers */
+  .banner { background: rgba(17, 24, 39, 0.93); color: var(--surface); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .contact-bar { bottom: var(--banner-h); background: var(--surface); border-top: 1px solid var(--border); }
+  .launcher { position: fixed; right: 16px; bottom: calc(var(--banner-h) + var(--bar-h) + 16px); z-index: 45; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--surface); border: 1px solid var(--surface); transition: background-color .2s; }
+  .launcher:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+  .panel { position: fixed; z-index: 50; right: 12px; left: 12px; bottom: calc(var(--banner-h) + var(--bar-h) + 12px); height: 540px; max-height: calc(100vh - var(--banner-h) - var(--bar-h) - 24px); max-height: calc(100dvh - var(--banner-h) - var(--bar-h) - 24px); border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; }
+  .msg { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: .94rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+  .msg.me { align-self: flex-end; background: var(--accent); color: var(--surface); }
+  .chip { min-height: 40px; padding: 7px 13px; border: 1px solid var(--accent-tint-2); border-radius: 12px; background: var(--surface); color: var(--accent); font-size: .88rem; font-weight: 600; transition: border-color .2s; }
+  .chip:hover { border-color: var(--accent); }
+  .modal { background: rgba(17, 24, 39, 0.55); }
+
+  @media (min-width: 640px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .tile-lg { grid-column: 1 / -1; }
+    .panel { left: auto; right: 16px; width: 380px; }
+  }
+  @media (min-width: 768px) {
+    .wrap { padding-inline: 32px; }
+    .section { padding-block: 100px; }
+  }
+  @media (min-width: 1024px) {
+    .bento { grid-template-columns: repeat(12, 1fr); }
+    .tile { grid-column: span 4; padding: 30px; }
+    .tile-lg { grid-column: span 7; grid-row: span 2; }
+    .tile-md { grid-column: span 5; }
+    .tile-lg h3 { font-size: 1.75rem; }
+  }
+  @media (max-height: 520px) {
+    .panel { bottom: 8px; max-height: calc(100vh - 16px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .page *, .page *::before, .page *::after { transition: none !important; }
+    .fade { animation: none; }
+    .spinner { animation-duration: 2s; }
+  }
+</style>
+<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"client_category":"Accounting firm","client_name":"FinBooks Matrix Private Limited","lead_id":"LEAD-WOPSJ0IC"});window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+(function(){
+var dl=window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){dl.push(arguments);};
+function track(name,p){var o={event:name};for(var k in p)o[k]=p[k];dl.push(o);}
+document.addEventListener('click',function(e){
+var el=e.target.closest&&e.target.closest('a,button');if(!el)return;
+var href=el.getAttribute('href')||'',label=(el.textContent||'').trim().replace(/\s+/g,' ').slice(0,80);
+var lead={event_category:'lead',event_label:href};
+if(/wa\.me|whatsapp\.com/i.test(href))track('whatsapp_click',lead);
+else if(/^tel:/i.test(href))track('phone_call_click',lead);
+else if(/^mailto:/i.test(href))track('email_click',lead);
+else if(/google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl/i.test(href))track('directions_click',lead);
+else if(el.hasAttribute('data-agent-trigger'))track('ai_agent_open',{event_category:'engagement',event_label:label});
+else if(el.hasAttribute('data-preview-page'))track('preview_page_click',{event_category:'engagement',event_label:el.getAttribute('data-preview-page')});
+else if(el.host&&el.host!==location.host)track('outbound_click',{event_category:'navigation',event_label:href});
+else track('cta_click',{event_category:'engagement',event_label:label,link_url:href});
+},true);
+document.addEventListener('submit',function(e){var f=e.target;track('form_submit',{event_category:'lead',event_label:f.id||f.getAttribute('name')||'form'});},true);
+})();</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WR7DQZ54"></script>
+</head>
+<body class="page">
+
+<!-- Trust bar -->
+<div class="bg-surface border-b border-line text-sm">
+  <div class="wrap py-2 flex flex-col lg:flex-row lg:items-center gap-x-8 gap-y-1">
+    <p class="flex items-start gap-2 lg:flex-1 min-w-0"><i data-lucide="map-pin" class="w-4 h-4 mt-1 flex-none text-accent" aria-hidden="true"></i><span>1st Floor, FinBooks Matrix Private Limited, PJ Arcade, College Road, Kizhakkekara, Muvattupuzha, Keralam 686661</span></p>
+    <div class="flex flex-wrap items-center gap-x-8">
+      <p class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 flex-none text-accent" aria-hidden="true"></i><span>Mon–Sat 9:30 AM–5:30 PM, Sun closed</span></p>
+      <a href="tel:+917736317773" class="flex items-center gap-2 font-semibold py-2 hover:text-accent"><i data-lucide="phone" class="w-4 h-4 flex-none text-accent" aria-hidden="true"></i>+91 77363 17773</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header sticky top-0 z-30">
+  <div class="wrap flex items-center justify-between gap-4 py-2 min-h-[64px]">
+    <a href="#top" class="font-head font-bold text-base sm:text-lg leading-tight py-2" style="letter-spacing:-.02em">FinBooks Matrix Private Limited</a>
+    <nav aria-label="Main" class="hidden lg:flex items-center gap-7">
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="About Us">About Us</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Services">Services</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Gallery">Gallery</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Pricing">Pricing</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Testimonials">Testimonials</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Contact">Contact</a>
+    </nav>
+    <button type="button" id="menu-btn" class="icon-btn lg:!hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i></button>
+  </div>
+  <nav id="mobile-menu" aria-label="Mobile" hidden class="lg:hidden absolute top-full inset-x-0 bg-surface border-b border-line">
+    <div class="wrap py-3 grid grid-cols-2 gap-x-6">
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="About Us">About Us</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Services">Services</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Gallery">Gallery</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Pricing">Pricing</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Testimonials">Testimonials</a>
+      <a class="nav-link" href="#upgrade-modal" data-preview-page="Contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="ledger border-b border-line">
+    <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-14 items-center py-14 md:py-20 lg:py-24">
+      <div class="lg:col-span-7 min-w-0">
+        <h1 class="h h1">
+          <span class="block font-semibold text-base sm:text-lg text-accent mb-4" style="letter-spacing:-.01em;line-height:1.4">FinBooks Matrix Private Limited, Muvattupuzha</span>
+          <span class="block">Books that balance.</span>
+          <span class="block">Compliance that never slips.</span>
+        </h1>
+        <p class="mt-6 text-lg text-soft max-w-[56ch]">FinBooks Matrix is Muvattupuzha's full-service accounting firm for bookkeeping, GST, income tax, payroll and company compliance. Answer three quick questions and find the right plan for your business.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="button" class="btn btn-primary" data-agent-trigger aria-haspopup="dialog">Find My Plan</button>
+          <a href="tel:+917736317773" class="btn btn-line"><i data-lucide="phone" class="w-4 h-4" aria-hidden="true"></i>Call Now</a>
+        </div>
+        <p class="mt-7 inline-flex items-center gap-2 text-sm font-medium bg-surface border border-line rounded-xl px-3 py-2"><i data-lucide="star" class="w-4 h-4 flex-none text-accent fill-current" aria-hidden="true"></i>5 rating across 1+ Google reviews</p>
+      </div>
+
+      <!-- Plan finder -->
+      <div class="lg:col-span-5 min-w-0">
+        <form id="finder" class="glass rounded-[20px] p-5 sm:p-7" aria-label="Plan finder" novalidate>
+          <div class="flex items-center justify-between gap-4 text-sm">
+            <span class="font-semibold">Plan finder</span>
+            <span id="finder-count" class="text-soft">Question 1 of 3</span>
+          </div>
+          <div class="flex gap-2 mt-3 mb-6" aria-hidden="true"><span class="step on"></span><span class="step"></span><span class="step"></span></div>
+
+          <fieldset data-step="0" class="fade min-w-0">
+            <legend tabindex="-1" class="h text-xl quiet-focus mb-4">What kind of business do you run?</legend>
+            <div class="grid gap-2">
+              <label class="opt"><input type="radio" name="type" value="Individual or freelancer"><span>Individual or freelancer</span></label>
+              <label class="opt"><input type="radio" name="type" value="Proprietorship"><span>Proprietorship</span></label>
+              <label class="opt"><input type="radio" name="type" value="Partnership or LLP"><span>Partnership or LLP</span></label>
+              <label class="opt"><input type="radio" name="type" value="Private limited"><span>Private limited</span></label>
+              <label class="opt"><input type="radio" name="type" value="Not registered yet"><span>Not registered yet</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="1" class="fade min-w-0" hidden>
+            <legend tabindex="-1" class="h text-xl quiet-focus mb-4">What do you need help with? Pick any.</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="opt"><input type="checkbox" name="need" value="Bookkeeping"><span>Bookkeeping</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="GST"><span>GST</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="Income tax"><span>Income tax</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="TDS"><span>TDS</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="Payroll"><span>Payroll</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="Audit support"><span>Audit support</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="Company or LLP registration"><span>Registration</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="ROC annual filing"><span>ROC filing</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="2" class="fade min-w-0" hidden>
+            <legend tabindex="-1" class="h text-xl quiet-focus mb-4">How big is the business today?</legend>
+            <div class="grid gap-2">
+              <label class="opt"><input type="radio" name="size" value="Just starting"><span>Just starting</span></label>
+              <label class="opt"><input type="radio" name="size" value="Small"><span>Small, a few transactions a week</span></label>
+              <label class="opt"><input type="radio" name="size" value="Growing"><span>Growing, transactions most days</span></label>
+              <label class="opt"><input type="radio" name="size" value="Established"><span>Established, with staff and steady volume</span></label>
+            </div>
+          </fieldset>
+
+          <div id="finder-result" class="fade" hidden>
+            <h2 tabindex="-1" id="finder-title" class="h text-xl quiet-focus">Your suggested plan</h2>
+            <p id="finder-summary" class="text-soft text-sm mt-2"></p>
+            <ul id="finder-list" class="mt-4 border-t border-line"></ul>
+            <p class="text-sm text-soft mt-4">This is a starting point. Confirm the scope and pricing with the team.</p>
+            <a id="finder-wa" href="https://wa.me/917736317773" target="_blank" rel="noopener" class="btn btn-primary w-full mt-4"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>Send this on WhatsApp</a>
+          </div>
+
+          <p id="finder-error" role="alert" class="text-sm font-medium mt-3 empty:hidden"></p>
+          <div class="flex gap-3 mt-5">
+            <button type="button" id="finder-back" class="btn btn-line" hidden>Back</button>
+            <button type="submit" id="finder-next" class="btn btn-primary flex-1">Next</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" aria-labelledby="services-h">
+    <div class="wrap">
+      <h2 id="services-h" class="h h2 max-w-[20ch]">The paperwork side of business, taken care of</h2>
+      <p class="mt-4 text-soft text-lg max-w-[58ch]">Pick one service or hand over the whole list, from the first registration to the yearly filings.</p>
+
+      <div class="bento mt-10">
+        <article class="card tile tile-lg">
+          <i data-lucide="book-open" class="ico" aria-hidden="true"></i>
+          <h3 class="h">Know where your money stands</h3>
+          <p class="max-w-[52ch]">Bookkeeping and accounting that keeps sales, purchases and expenses recorded and reconciled. You get books you can read, and use, when a decision comes up.</p>
+          <div class="my-8 border border-line rounded-xl bg-bg p-5" role="img" aria-label="Illustration of a ledger with matching debit and credit totals">
+            <div class="grid grid-cols-2 text-sm font-semibold">
+              <span class="pb-3 pr-5 border-b border-r border-line">Debit</span>
+              <span class="pb-3 pl-5 border-b border-line">Credit</span>
+              <div class="pt-4 pr-5 pb-4 grid gap-3 border-r border-line">
+                <span class="bar" style="width:82%"></span><span class="bar" style="width:46%"></span><span class="bar" style="width:64%"></span>
+              </div>
+              <div class="pt-4 pl-5 pb-4 grid gap-3">
+                <span class="bar" style="width:58%"></span><span class="bar" style="width:90%"></span><span class="bar" style="width:44%"></span>
+              </div>
+              <div class="pt-4 pr-5 border-t border-r border-line"><span class="bar total"></span></div>
+              <div class="pt-4 pl-5 border-t border-line"><span class="bar total"></span></div>
+            </div>
+          </div>
+          <a class="more" href="#upgrade-modal" data-preview-page="Bookkeeping and Accounting" aria-label="Learn More about Bookkeeping and Accounting">Learn More <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card tile tile-md tile-tint">
+          <i data-lucide="receipt-text" class="ico" aria-hidden="true"></i>
+          <h3 class="h">Stay on top of GST</h3>
+          <p>GST registration and returns, prepared from your actual sales and purchase records. Fewer mismatches to chase, and less to worry about at filing time.</p>
+          <a class="more" href="#upgrade-modal" data-preview-page="GST Registration and Returns" aria-label="Learn More about GST Registration and Returns">Learn More <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card tile tile-md">
+          <i data-lucide="landmark" class="ico" aria-hidden="true"></i>
+          <h3 class="h">File income tax with confidence</h3>
+          <p>Income tax and TDS filing for individuals, firms and companies. Your documents are checked together, so the return matches your records.</p>
+          <a class="more" href="#upgrade-modal" data-preview-page="Income Tax and TDS" aria-label="Learn More about Income Tax and TDS">Learn More <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card tile">
+          <i data-lucide="users" class="ico" aria-hidden="true"></i>
+          <h3 class="h">Pay your team correctly</h3>
+          <p>Payroll processing that covers salaries, deductions and payslips. Payday becomes a routine instead of a monthly scramble.</p>
+          <a class="more" href="#upgrade-modal" data-preview-page="Payroll Processing" aria-label="Learn More about Payroll Processing">Learn More <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card tile">
+          <i data-lucide="building-2" class="ico" aria-hidden="true"></i>
+          <h3 class="h">Start on the right structure</h3>
+          <p>Company and LLP registration, beginning with which form suits your plans. Then the documents and applications to get it registered.</p>
+          <a class="more" href="#upgrade-modal" data-preview-page="Company and LLP Registration" aria-label="Learn More about Company and LLP Registration">Learn More <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card tile">
+          <i data-lucide="calendar-check" class="ico" aria-hidden="true"></i>
+          <h3 class="h">Keep your company in good standing</h3>
+          <p>ROC and MCA annual compliance for registered companies and LLPs. Yearly forms and records are handled as one planned job.</p>
+          <a class="more" href="#upgrade-modal" data-preview-page="ROC and MCA Compliance" aria-label="Learn More about ROC and MCA Compliance">Learn More <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="section bg-surface border-y border-line" aria-labelledby="trust-h">
+    <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-14">
+      <div class="lg:col-span-7 min-w-0">
+        <h2 id="trust-h" class="h h2 max-w-[18ch]">An accountant you can walk in and talk to</h2>
+        <div class="mt-7 flex items-center gap-4">
+          <span class="h text-5xl">5</span>
+          <div>
+            <div class="flex gap-1 text-accent" aria-hidden="true">
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            </div>
+            <p class="text-soft text-sm mt-1">Google rating, from 1 review</p>
+          </div>
+        </div>
+
+        <p class="mt-10 text-sm font-semibold text-accent">Sample reviews - replaced with your real Google reviews at launch</p>
+        <div class="mt-2 divide-y divide-[color:var(--border)] border-y border-line">
+          <figure class="py-6">
+            <blockquote class="text-lg">"Our GST returns used to be a last-minute rush. Now I send the bills across and it gets done."</blockquote>
+            <figcaption class="text-soft text-sm mt-2">Sample review, shop owner</figcaption>
+          </figure>
+          <figure class="py-6">
+            <blockquote class="text-lg">"They explained the company registration steps in plain language before we signed anything."</blockquote>
+            <figcaption class="text-soft text-sm mt-2">Sample review, new founder</figcaption>
+          </figure>
+          <figure class="py-6">
+            <blockquote class="text-lg">"I can finally open my accounts and understand what I am looking at."</blockquote>
+            <figcaption class="text-soft text-sm mt-2">Sample review, freelancer</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 min-w-0">
+        <div class="rounded-[20px] border border-line bg-bg p-6 sm:p-8 lg:sticky lg:top-24">
+          <h3 class="h text-2xl">Visit the office</h3>
+          <address class="not-italic mt-4 text-soft">1st Floor, FinBooks Matrix Private Limited, PJ Arcade, College Road, Kizhakkekara, Muvattupuzha, Keralam 686661</address>
+          <dl class="mt-6 border-t border-line text-[.95rem]">
+            <div class="flex justify-between gap-4 py-2 border-b border-line"><dt>Monday</dt><dd class="font-medium">9:30 AM–5:30 PM</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-b border-line"><dt>Tuesday</dt><dd class="font-medium">9:30 AM–5:30 PM</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-b border-line"><dt>Wednesday</dt><dd class="font-medium">9:30 AM–5:30 PM</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-b border-line"><dt>Thursday</dt><dd class="font-medium">9:30 AM–5:30 PM</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-b border-line"><dt>Friday</dt><dd class="font-medium">9:30 AM–5:30 PM</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-b border-line"><dt>Saturday</dt><dd class="font-medium">9:30 AM–5:30 PM</dd></div>
+            <div class="flex justify-between gap-4 py-2 border-b border-line"><dt>Sunday</dt><dd class="font-medium">Closed</dd></div>
+          </dl>
+          <div class="mt-5 flex flex-col items-start">
+            <a class="flex items-center gap-2 min-h-[44px] font-medium hover:text-accent" href="tel:+917736317773"><i data-lucide="phone" class="w-4 h-4 text-accent" aria-hidden="true"></i>+91 77363 17773</a>
+            <a class="flex items-center gap-2 min-h-[44px] font-medium hover:text-accent break-all" href="mailto:basiljose1@gmail.com"><i data-lucide="mail" class="w-4 h-4 flex-none text-accent" aria-hidden="true"></i>basiljose1@gmail.com</a>
+          </div>
+          <a class="btn btn-line w-full mt-4" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=FinBooks%20Matrix%20Private%20Limited%2C%201st%20Floor%2C%20FinBooks%20Matrix%20Private%20Limited%2C%20PJ%20Arcade%2C%20College%20Road%2C%20Kizhakkekara%2C%20Muvattupuzha%2C%20Keralam%20686661"><i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section id="quote-section" class="section" aria-labelledby="quote-h">
+    <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-5 min-w-0">
+        <h2 id="quote-h" tabindex="-1" class="h h2 quiet-focus">Make this the real FinBooks Matrix website</h2>
+        <p class="mt-5 text-lg text-soft max-w-[46ch]">This homepage is a concept by Basil Jose. Tell us what you would like included and we will reply with a quote for the full build.</p>
+        <ul class="mt-7 grid gap-3">
+          <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 mt-0.5 flex-none text-accent" aria-hidden="true"></i>Every inner page, designed to match this one</li>
+          <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 mt-0.5 flex-none text-accent" aria-hidden="true"></i>Your own domain</li>
+          <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 mt-0.5 flex-none text-accent" aria-hidden="true"></i>WhatsApp booking and a working assistant</li>
+        </ul>
+      </div>
+
+      <div class="card lg:col-span-7 min-w-0 p-6 sm:p-8">
+        <form id="quote-form">
+          <input type="hidden" name="Lead_ID" value="LEAD-WOPSJ0IC">
+          <input type="hidden" name="Business_Name" value="FinBooks Matrix Private Limited">
+          <input type="hidden" name="Demo_URL" value="">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="owner" class="block font-medium mb-2">Your name</label>
+              <input id="owner" class="field" type="text" name="Owner_Name" required autocomplete="name">
+            </div>
+            <div>
+              <label for="contact" class="block font-medium mb-2">Preferred contact</label>
+              <input id="contact" class="field" type="text" name="Preferred_Contact" required placeholder="Phone / WhatsApp or email">
+            </div>
+          </div>
+          <fieldset class="mt-6 min-w-0">
+            <legend class="font-medium mb-3">What should it include?</legend>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <label class="opt"><input type="checkbox" name="addon" value="Full 5-Page Custom Website"><span>Full 5-Page Custom Website</span></label>
+              <label class="opt"><input type="checkbox" name="addon" value="WhatsApp Instant Booking Integration"><span>WhatsApp Instant Booking Integration</span></label>
+              <label class="opt"><input type="checkbox" name="addon" value="Custom Domain &amp; Business Email"><span>Custom Domain &amp; Business Email</span></label>
+              <label class="opt"><input type="checkbox" name="addon" value="Local Google Maps SEO Boost"><span>Local Google Maps SEO Boost</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" id="quote-submit" class="btn btn-primary w-full mt-6"><span id="quote-spin" class="spinner" hidden aria-hidden="true"></span><span id="quote-label">Send Me a Custom Quote</span></button>
+        </form>
+        <div id="quote-status" role="status" tabindex="-1" class="quiet-focus"></div>
+        <div id="quote-fallback" class="mt-5 flex flex-wrap gap-3" hidden>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/919645565454?text=Hi%2C%20I%20would%20like%20a%20quote%20for%20the%20FinBooks%20Matrix%20Private%20Limited%20website"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>WhatsApp</a>
+          <a class="btn btn-line" href="mailto:hello@basiljose.tech"><i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line bg-surface">
+  <div class="wrap py-8 flex flex-col md:flex-row md:justify-between gap-2 text-sm">
+    <p class="font-semibold">FinBooks Matrix Private Limited</p>
+    <p class="text-soft">Accounting firm in Muvattupuzha. Concept website by Basil Jose.</p>
+  </div>
+</footer>
+
+<!-- Mobile contact bar -->
+<div id="contact-bar" class="contact-bar fixed inset-x-0 z-40 md:hidden">
+  <div class="grid grid-cols-2 gap-2 px-3 py-2">
+    <a href="tel:+917736317773" class="btn btn-primary btn-sm"><i data-lucide="phone" class="w-4 h-4" aria-hidden="true"></i>Call</a>
+    <a href="https://wa.me/917736317773" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>WhatsApp</a>
+  </div>
+</div>
+
+<!-- Concept banner -->
+<aside id="banner" aria-label="About this concept" class="banner fixed bottom-0 inset-x-0 z-40">
+  <div class="wrap py-2.5 flex items-center justify-between gap-3 md:gap-6">
+    <p class="text-xs md:text-sm leading-snug min-w-0">Concept built exclusively for FinBooks Matrix Private Limited by Basil Jose. Like this look? Unlock all inner pages, your own domain and WhatsApp booking.</p>
+    <button type="button" data-to-quote class="btn btn-primary btn-sm on-dark flex-none max-w-[130px] sm:max-w-none">Request Full Build</button>
+  </div>
+</aside>
+
+<!-- Assistant -->
+<button type="button" id="launcher" class="launcher" data-agent-trigger aria-haspopup="dialog" aria-label="Open the demo assistant"><i data-lucide="message-square-text" class="w-6 h-6" aria-hidden="true"></i></button>
+
+<div id="agent-panel" class="glass panel quiet-focus" role="dialog" aria-labelledby="agent-title" aria-describedby="agent-note" tabindex="-1" hidden>
+  <div class="flex items-center justify-between gap-3 pl-4 pr-3 py-3 border-b border-line">
+    <div class="min-w-0">
+      <h2 id="agent-title" class="h text-base">FinBooks Matrix advisor</h2>
+      <p id="agent-note" class="text-xs text-soft mt-1">Demo assistant - goes live with the full build</p>
+    </div>
+    <button type="button" id="agent-close" class="icon-btn" aria-label="Close assistant"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+  </div>
+  <div id="agent-log" class="flex-1 min-h-0 overflow-y-auto p-4 flex flex-col gap-3" role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+    <p class="msg bot">Hi, I'm the FinBooks Matrix advisor. Tell me what kind of business you run (proprietorship, partnership, or private limited) and what you need help with, such as GST, bookkeeping, tax filing or company registration. I'll suggest a plan and can book a free consultation with our team in Muvattupuzha.</p>
+  </div>
+  <div class="px-4 pb-3 flex flex-wrap gap-2">
+    <button type="button" class="chip" data-chip>GST help</button>
+    <button type="button" class="chip" data-chip>Monthly bookkeeping</button>
+    <button type="button" class="chip" data-chip>Register a company</button>
+  </div>
+  <form id="agent-form" class="flex gap-2 p-3 border-t border-line">
+    <label for="agent-input" class="sr-only">Your message</label>
+    <input id="agent-input" class="field flex-1 min-w-0" type="text" autocomplete="off" placeholder="Type a message">
+    <button type="submit" class="btn btn-primary !px-4" aria-label="Send message"><i data-lucide="send" class="w-5 h-5" aria-hidden="true"></i></button>
+  </form>
+</div>
+
+<!-- Upgrade modal -->
+<div id="upgrade-modal" class="modal fixed inset-0 z-[60] flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="card w-full max-w-lg p-6 sm:p-8 fade">
+    <div class="flex items-start justify-between gap-4">
+      <i data-lucide="layout-template" class="w-8 h-8 mt-1 text-accent" stroke-width="1.6" aria-hidden="true"></i>
+      <button type="button" id="modal-close" class="icon-btn" aria-label="Close"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+    </div>
+    <h2 id="modal-title" class="h text-xl sm:text-2xl mt-5" style="line-height:1.3;text-wrap:pretty"></h2>
+    <button type="button" data-to-quote class="btn btn-primary w-full mt-7">Request a Quote</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const BUSINESS = 'FinBooks Matrix Private Limited';
+  const WEBHOOK = 'https://n8n.basiljose.tech/webhook/quote-request';
+
+  /* Keep fixed layers stacked by measuring their real heights */
+  const banner = $('#banner'), bar = $('#contact-bar');
+  function measure() {
+    document.documentElement.style.setProperty('--banner-h', banner.offsetHeight + 'px');
+    document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(measure);
+    ro.observe(banner); ro.observe(bar);
+  }
+
+  /* Mobile menu */
+  const menuBtn = $('#menu-btn'), menu = $('#mobile-menu');
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+
+  /* Upgrade modal */
+  const modal = $('#upgrade-modal');
+  let modalReturn = null;
+  function openModal(name, from) {
+    $('#modal-title').textContent = 'This inner page (' + name + ') is part of the full website package for ' + BUSINESS + '. Request a quote below to unlock the complete multi-page build.';
+    modalReturn = menu.contains(from) ? menuBtn : from;
+    setMenu(false);
+    closeAgent(false);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#modal-close').focus();
+  }
+  function closeModal(restore = true) {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (restore && modalReturn) modalReturn.focus();
+  }
+  $$('[data-preview-page]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    openModal(a.dataset.previewPage, a);
+  }));
+  $('#modal-close').addEventListener('click', () => closeModal());
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  modal.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const items = $$('button', modal), first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* Assistant (scripted, no network calls) */
+  const panel = $('#agent-panel'), launcher = $('#launcher'), log = $('#agent-log');
+  let agentReturn = null;
+  function openAgent(from) {
+    agentReturn = from;
+    setMenu(false);
+    panel.hidden = false;
+    launcher.hidden = true;
+    panel.focus({ preventScroll: true });
+  }
+  function closeAgent(restore = true) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    launcher.hidden = false;
+    if (restore && agentReturn) agentReturn.focus({ preventScroll: true });
+  }
+  $$('[data-agent-trigger]').forEach(b => b.addEventListener('click', () => openAgent(b)));
+  $('#agent-close').addEventListener('click', () => closeAgent());
+
+  function addMsg(text, who) {
+    const p = document.createElement('p');
+    p.className = 'msg ' + who;
+    p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+  }
+  function send(text) {
+    addMsg(text, 'me');
+    setTimeout(() => {
+      addMsg('I can take this booking once the full site is live. Request the full build to switch me on.', 'bot');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-primary btn-sm self-start flex-none';
+      b.textContent = 'Request Full Build';
+      b.addEventListener('click', toQuote);
+      log.appendChild(b);
+      log.scrollTop = log.scrollHeight;
+    }, 450);
+  }
+  $$('[data-chip]').forEach(c => c.addEventListener('click', () => send(c.textContent)));
+  $('#agent-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#agent-input'), v = input.value.trim();
+    if (!v) return;
+    input.value = '';
+    send(v);
+  });
+
+  /* Shared */
+  function toQuote() {
+    closeModal(false);
+    closeAgent(false);
+    setMenu(false);
+    $('#quote-section').scrollIntoView();
+    $('#quote-h').focus({ preventScroll: true });
+  }
+  $$('[data-to-quote]').forEach(b => b.addEventListener('click', toQuote));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!modal.hidden) closeModal();
+    else if (!panel.hidden) closeAgent();
+    else if (!menu.hidden) { setMenu(false); menuBtn.focus(); }
+  });
+
+  /* Plan finder */
+  const finder = $('#finder'), steps = $$('[data-step]', finder), result = $('#finder-result');
+  const next = $('#finder-next'), back = $('#finder-back'), err = $('#finder-error');
+  let step = 0;
+  const picked = n => $$('input[name="' + n + '"]:checked', finder).map(i => i.value);
+  function showStep(n) {
+    step = n;
+    err.textContent = '';
+    steps.forEach((s, i) => { s.hidden = i !== n; });
+    result.hidden = n !== 3;
+    $$('.step', finder).forEach((s, i) => s.classList.toggle('on', i <= n));
+    $('#finder-count').textContent = n < 3 ? 'Question ' + (n + 1) + ' of 3' : 'Done';
+    back.hidden = n === 0;
+    next.textContent = n === 3 ? 'Start again' : n === 2 ? 'See my plan' : 'Next';
+    next.classList.toggle('btn-primary', n !== 3);
+    next.classList.toggle('btn-line', n === 3);
+    if (n === 3) buildResult();
+    (n === 3 ? $('#finder-title') : $('legend', steps[n])).focus({ preventScroll: true });
+  }
+  function buildResult() {
+    const type = picked('type')[0], size = picked('size')[0], list = picked('need');
+    const add = s => { if (!list.includes(s)) list.push(s); };
+    if (type === 'Private limited') add('ROC annual filing');
+    if (type === 'Not registered yet') add('Company or LLP registration');
+    if (size === 'Growing' || size === 'Established') add('Bookkeeping');
+    $('#finder-summary').textContent = 'Based on: ' + type + ', ' + size.toLowerCase() + '.';
+    const ul = $('#finder-list');
+    ul.textContent = '';
+    list.forEach(s => {
+      const li = document.createElement('li');
+      li.className = 'py-2.5 border-b border-line font-medium';
+      li.textContent = s;
+      ul.appendChild(li);
+    });
+    const text = 'Hi, I used the plan finder on your website.\nBusiness type: ' + type + '\nSize: ' + size + '\nServices: ' + list.join(', ');
+    $('#finder-wa').href = 'https://wa.me/917736317773?text=' + encodeURIComponent(text);
+  }
+  finder.addEventListener('submit', e => {
+    e.preventDefault();
+    if (step === 3) { finder.reset(); showStep(0); return; }
+    if (!picked(['type', 'need', 'size'][step]).length) {
+      err.textContent = step === 1 ? 'Pick at least one service to continue.' : 'Pick one option to continue.';
+      return;
+    }
+    showStep(step + 1);
+  });
+  finder.addEventListener('change', () => { err.textContent = ''; });
+  back.addEventListener('click', () => showStep(step - 1));
+
+  /* Quote form */
+  const form = $('#quote-form'), submit = $('#quote-submit'), status = $('#quote-status');
+  form.elements.Demo_URL.value = window.location.href;
+  function busy(on) {
+    submit.disabled = on;
+    $('#quote-spin').hidden = !on;
+    $('#quote-label').textContent = on ? 'Sending' : 'Send Me a Custom Quote';
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    busy(true);
+    status.textContent = '';
+    $('#quote-fallback').hidden = true;
+    const f = form.elements;
+    try {
+      const res = await fetch(WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          Lead_ID: f.Lead_ID.value,
+          Business_Name: f.Business_Name.value,
+          Owner_Name: f.Owner_Name.value.trim(),
+          Preferred_Contact: f.Preferred_Contact.value.trim(),
+          Selected_Addons: $$('input[name="addon"]:checked', form).map(i => i.value),
+          Demo_URL: f.Demo_URL.value,
+          Submitted_At: new Date().toISOString()
+        })
+      });
+      if (!res.ok) throw new Error('Request failed');
+      form.hidden = true;
+      const h = document.createElement('h3');
+      h.className = 'h text-2xl';
+      h.textContent = 'Thank you. Your request is in.';
+      const p = document.createElement('p');
+      p.className = 'text-soft mt-3';
+      p.textContent = 'Basil Jose will reply using the contact you gave. If you would rather talk now, use either option below.';
+      status.append(h, p);
+      status.focus({ preventScroll: true });
+    } catch (_) {
+      busy(false);
+      const p = document.createElement('p');
+      p.className = 'mt-5 font-medium';
+      p.textContent = 'That did not go through. Message us directly instead.';
+      status.append(p);
+    }
+    $('#quote-fallback').hidden = false;
+  });
+})();
+</script>
+<script>
+  if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
