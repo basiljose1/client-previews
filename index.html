@@ -6,32 +6,43 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Basil Jose: Websites for local businesses</title>
   <meta name="description" content="Live homepage concepts built for local businesses in Kochi, and a quick chat to request one for yours." />
-  <meta name="theme-color" content="#edb9d2" />
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=quilon@700&f[]=switzer@400,600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="modulepreload" href="assets/anime-4.5.0.esm.min.js" />
   <style>
-/* Hallmark · shape: The Hung Wall · genre: editorial · theme: custom · redesign: full · copy: verbatim · job: hire · idea: "The work is the wall: every homepage hung in colour order, with the pitch in the gap" · vibe: "painted street, bougainvillea, shopfronts, proud"
- * paper: oklch(85% 0.075 348) · accent: oklch(45% 0.17 358) · display: Quilon · body: Switzer · hero: headline in an opening in the wall · nav: name and one action · footer: one line on the dark ground · imagery: the owner's own live homepages · signature: the colour-sorted wall of real homepages
- * axes: mid/grotesk-heavy/chromatic-magenta · posture: drenched, a bougainvillea wall, because the tiles carry every other colour · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · shape: The Hung Wall · genre: editorial · theme: custom · redesign: full · copy: verbatim · job: hire · idea: "The work is the wall: every homepage hung in colour order, with the pitch in the gap" · vibe: "clean, neutral, the work brings the colour"
+ * paper: #f4f4f5 · accent: #2563eb · display: Figtree · body: Figtree · the owner's original palette and faces, kept at their request · hero: headline in an opening in the wall · nav: name and one action · footer: one line on the dark ground · imagery: the owner's own live homepages · signature: the colour-sorted wall of real homepages
+ * axes: light/geometric-sans/chromatic-blue · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: R, six phones are many; kept because each shows a different trade */
 /* Hallmark · waive 79 · up to 144 homepage tiles hung by script fill the hero from the pitch down to the fold · the linter does not see the wall of tiles because they are backgrounds */
 /* Hallmark · waive 77 · 24 previews across three columns, and a price figure up to 31rem tall · the concept gallery and the price are the two heaviest things below the hero */
+/* Hallmark · waive 38iii · one phrase, once, in the hero · the owner's original headline sets prove it in blue and they asked for that look back */
+/* Hallmark · waive 74 · the original page declared these blue and zinc values · the owner chose to keep the project's own palette */
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
-  --text-section: clamp(2.125rem, 3.4vw + 1rem, 4.25rem); --text-display: clamp(2.5rem, 3.6vw + 1rem, 4.5rem); --text-figure: clamp(10rem, 33vw, 31rem);
+  --text-section: clamp(2.125rem, 3.4vw + 1rem, 4.25rem); --text-display: clamp(2.75rem, 4vw + 1rem, 5rem); --text-figure: clamp(10rem, 33vw, 31rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
   --container: 1520px; --gutter: 40px; --gap: 24px; --tile-gap: 5px; --nav-h: 72px;
-  --color-paper: oklch(85% 0.075 348); --color-paper-2: oklch(97% 0.012 348); --color-paper-3: oklch(92% 0.035 348);
-  --color-ink: oklch(22% 0.06 348); --color-ink-2: oklch(35% 0.08 348); --color-muted: oklch(45% 0.06 348); --color-rule: oklch(22% 0.06 348 / 0.22);
-  --color-deep: oklch(21% 0.055 345); --color-on-deep: oklch(95% 0.02 348); --color-on-deep-2: oklch(84% 0.05 348);
-  --color-accent: oklch(45% 0.17 358); --color-accent-2: oklch(39% 0.16 358); --color-accent-ink: oklch(98% 0.01 348); --color-focus-paper: oklch(42% 0.18 358); --color-focus: var(--color-focus-paper);
-  --shadow-peek: 0 18px 40px -12px oklch(22% 0.06 348 / 0.55);
-  --font-display: "Quilon", "Arial Black", system-ui, sans-serif; --font-body: "Switzer", system-ui, sans-serif;
+  --color-paper: #f4f4f5; --color-paper-2: #fdfdfe; --color-paper-3: #ebebee;
+  --color-ink: #0a0a0b; --color-ink-2: #2c2c31; --color-muted: #63636b; --color-rule: rgba(10, 10, 11, 0.12);
+  --color-deep: #0a0a0b; --color-on-deep: #fafafa; --color-on-deep-2: #a1a1aa;
+  --color-accent: #2563eb; --color-accent-ink: #fdfdfe; --color-focus: var(--color-accent);
+  --shadow-peek: 0 18px 40px -12px rgba(10, 10, 11, 0.45);
+  --font-display: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; --font-body: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-tile: 3px; --radius-card: 8px; --radius-pill: 999px;
   color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #09090b; --color-paper-2: #131316; --color-paper-3: #232327;
+    --color-ink: #fafafa; --color-ink-2: #d4d4d8; --color-muted: #a1a1aa; --color-rule: rgba(255, 255, 255, 0.14);
+    --color-deep: #1b1b1f; --color-accent: #60a5fa; --color-accent-ink: #09090b;
+    color-scheme: dark;
+  }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -39,7 +50,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-colo
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
 ::selection { background: var(--color-ink); color: var(--color-paper); }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-synthesis: none; letter-spacing: -0.02em; line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-synthesis: none; letter-spacing: -0.035em; line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 h2 { font-size: var(--text-section); }
 p, ol, dl, dd { margin: 0; padding: 0; }
 p { text-wrap: pretty; }
@@ -51,11 +62,11 @@ button, input { font: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill);
-  background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: var(--radius-pill);
+  background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-.btn:hover { background: var(--color-accent-2); }
+.btn:hover { background: var(--color-ink-2); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; transform: none; }
 .btn.quiet { background: transparent; border-color: var(--color-ink); color: var(--color-ink); }
@@ -70,8 +81,9 @@ button, input { font: inherit; }
 /* Hero: the script hangs the homepages around .pitch and moves it to the middle of the opening it leaves. */
 .hero { position: relative; height: calc(100svh - var(--nav-h)); min-height: 620px; max-height: 960px; }
 .hero .wall { position: absolute; inset: 0 var(--gutter) var(--gutter); }
-.pitch { position: absolute; left: var(--x, 12%); top: var(--y, 24%); width: min(52rem, 60%); z-index: 1; }
+.pitch { position: absolute; left: var(--x, 12%); top: var(--y, 24%); width: min(46rem, 56%); z-index: 1; }
 .pitch h1 { font-size: var(--text-display); }
+.pitch h1 span { color: var(--color-accent); }
 .pitch p { max-width: 40ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 .tile { position: absolute; left: 0; top: 0; border-radius: var(--radius-tile); background-repeat: no-repeat; cursor: pointer; }
@@ -86,7 +98,7 @@ button, input { font: inherit; }
 .gallery { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-xl); align-items: start; }
 .trades { position: sticky; top: calc(var(--nav-h) + var(--space-lg)); display: grid; justify-items: start; }
 .trade { display: flex; align-items: baseline; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) 0; border: 0; background: none; color: var(--color-muted); font: 700 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.015em; text-align: left; cursor: pointer; }
-.trade span { font: 400 var(--text-sm)/1 var(--font-body); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.trade span { font: 500 0.8125rem/1 var(--font-mono); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .trade:hover, .trade:active { color: var(--color-ink); }
 .trade[aria-pressed="true"] { color: var(--color-accent); }
 .demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap); }
@@ -112,19 +124,19 @@ button, input { font: inherit; }
 .price b { display: block; font: 700 var(--text-figure)/0.8 var(--font-display); letter-spacing: -0.05em; margin-left: -0.03em; }
 .price span { display: block; margin-top: var(--space-xl); font: 700 var(--text-title)/1.2 var(--font-display); }
 .deal ol { margin-top: var(--space-xl); padding-left: 1.4em; display: grid; gap: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; }
-.deal li::marker { font-family: var(--font-display); font-weight: 700; }
+.deal li::marker { color: var(--color-accent); font-weight: 600; }
 .deal li strong { display: block; font-weight: 600; }
 
 /* Lead-qualifying assistant: a scripted conversation that ends in the same site-request webhook as a form would. */
-.ask { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--space-3xl); --color-focus: var(--color-accent-ink); }
+.ask { background: var(--color-paper-2); padding-block: var(--space-4xl); }
 .ask .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
 .ask .lead { margin-top: var(--space-lg); font-size: var(--text-lead); max-width: 34ch; }
-.chat { display: flex; flex-direction: column; height: min(600px, 80svh); min-height: 480px; overflow: hidden; border-radius: 16px; background: var(--color-paper-2); color: var(--color-ink); --color-focus: var(--color-focus-paper); }
+.chat { display: flex; flex-direction: column; height: min(600px, 80svh); min-height: 480px; overflow: hidden; border-radius: 16px; border: 1px solid var(--color-rule); background: var(--color-paper); }
 .chat h3 { padding: var(--space-lg) var(--space-lg) var(--space-sm); font-size: var(--text-title); }
 .log { flex: 1; overflow-y: auto; padding: var(--space-xs) var(--space-lg) var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
 .msg { max-width: 85%; padding: var(--space-sm) var(--space-md); border-radius: 14px; line-height: 1.45; overflow-wrap: anywhere; animation: rise var(--dur-short) var(--ease-out); }
 .msg.bot { align-self: flex-start; background: var(--color-paper-3); }
-.msg.me { align-self: flex-end; background: var(--color-ink); color: var(--color-paper-2); }
+.msg.me { align-self: flex-end; background: var(--color-accent); color: var(--color-accent-ink); }
 .summary { display: grid; gap: var(--space-xs); padding: var(--space-md) 0; border-block: 1px solid var(--color-rule); font-size: var(--text-sm); }
 .summary div { display: flex; justify-content: space-between; gap: var(--space-md); }
 .summary dt { color: var(--color-muted); }
@@ -134,14 +146,14 @@ button, input { font: inherit; }
 .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer; }
 .chip:hover { background: var(--color-paper-3); }
 .chip:active { transform: translateY(1px); }
-.chip.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-.chip.primary:hover { background: var(--color-accent-2); }
+.chip.primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.chip.primary:hover { background: var(--color-ink-2); }
 .composer { display: flex; gap: var(--space-xs); padding: var(--space-md) var(--space-lg) var(--space-lg); }
 .composer input { flex: 1; min-width: 0; min-height: 48px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); }
 .composer input::placeholder { color: var(--color-muted); }
 .composer input:disabled { background: var(--color-paper-3); color: var(--color-muted); cursor: not-allowed; }
 
-.foot { background: var(--color-deep); color: var(--color-on-deep); padding-block: var(--space-xl); --color-focus: var(--color-on-deep); }
+.foot { padding-block: var(--space-xl); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
 .foot nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 
@@ -196,7 +208,7 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
   <main>
     <section class="hero wrap" id="hero" aria-labelledby="hero-title">
       <div class="pitch" id="pitch">
-        <h1 id="hero-title">Your reviews are great. Your website should prove it.</h1>
+        <h1 id="hero-title">Your reviews are great. Your website should <span>prove it.</span></h1>
         <p>I build mobile-first websites for local businesses in Kochi, and you see a working homepage before you pay anything.</p>
         <div class="actions">
           <a class="btn" href="#chat" data-agent-trigger>Start the 1-minute chat</a>
