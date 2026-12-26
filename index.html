@@ -4,180 +4,164 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Basil Jose — Websites for local businesses</title>
+  <title>Basil Jose: Websites for local businesses</title>
   <meta name="description" content="Live homepage concepts built for local businesses in Kochi, and a quick chat to request one for yours." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#edb9d2" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=quilon@700&f[]=switzer@400,600&display=swap" rel="stylesheet" />
+  <link rel="modulepreload" href="assets/anime-4.5.0.esm.min.js" />
   <style>
-    :root {
-      --bg: #f4f4f5;
-      --ink: #0a0a0b;
-      --muted: #63636b;
-      --faint: #6b6b74;
-      --glass: rgba(255, 255, 255, 0.62);
-      --glass-strong: rgba(255, 255, 255, 0.82);
-      --border: rgba(10, 10, 11, 0.08);
-      --highlight: rgba(255, 255, 255, 0.9);
-      --accent: #2563eb;
-      --accent-ink: #fff;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --ok: #16a34a;
-      --err: #dc2626;
-      --blob-a: rgba(59, 130, 246, 0.22);
-      --blob-b: rgba(168, 85, 247, 0.16);
-      --blob-c: rgba(20, 184, 166, 0.16);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -16px rgba(0, 0, 0, 0.18);
-      --r: 22px;
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #09090b;
-        --ink: #fafafa;
-        --muted: #a1a1aa;
-        --faint: #8e8e98;
-        --glass: rgba(24, 24, 27, 0.58);
-        --glass-strong: rgba(24, 24, 27, 0.82);
-        --border: rgba(255, 255, 255, 0.08);
-        --highlight: rgba(255, 255, 255, 0.06);
-        --accent: #60a5fa;
-        --accent-ink: #09090b;
-        --accent-soft: rgba(96, 165, 250, 0.14);
-        --ok: #4ade80;
-        --err: #f87171;
-        --blob-a: rgba(37, 99, 235, 0.28);
-        --blob-b: rgba(147, 51, 234, 0.2);
-        --blob-c: rgba(13, 148, 136, 0.18);
-        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
-        color-scheme: dark;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
-    body { font: 400 16px/1.55 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
-    /* Soft colour fields behind the glass, so the blur has something to refract. */
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(40vw 40vw at 12% 8%, var(--blob-a), transparent 70%),
-        radial-gradient(36vw 36vw at 92% 20%, var(--blob-b), transparent 70%),
-        radial-gradient(44vw 44vw at 60% 95%, var(--blob-c), transparent 70%);
-    }
-    a { color: inherit; }
-    .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 16px; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.02em; color: var(--faint); }
+/* Hallmark · shape: The Hung Wall · genre: editorial · theme: custom · redesign: full · copy: verbatim · job: hire · idea: "The work is the wall: every homepage hung in colour order, with the pitch in the gap" · vibe: "painted street, bougainvillea, shopfronts, proud"
+ * paper: oklch(85% 0.075 348) · accent: oklch(45% 0.17 358) · display: Quilon · body: Switzer · hero: headline in an opening in the wall · nav: name and one action · footer: one line on the dark ground · imagery: the owner's own live homepages · signature: the colour-sorted wall of real homepages
+ * axes: mid/grotesk-heavy/chromatic-magenta · posture: drenched, a bougainvillea wall, because the tiles carry every other colour · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: R, six phones are many; kept because each shows a different trade */
+/* Hallmark · waive 79 · up to 144 homepage tiles hung by script fill the hero from the pitch down to the fold · the linter does not see the wall of tiles because they are backgrounds */
+/* Hallmark · waive 77 · 24 previews across three columns, and a price figure up to 31rem tall · the concept gallery and the price are the two heaviest things below the hero */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-section: clamp(2.125rem, 3.4vw + 1rem, 4.25rem); --text-display: clamp(2.5rem, 3.6vw + 1rem, 4.5rem); --text-figure: clamp(10rem, 33vw, 31rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1520px; --gutter: 40px; --gap: 24px; --tile-gap: 5px; --nav-h: 72px;
+  --color-paper: oklch(85% 0.075 348); --color-paper-2: oklch(97% 0.012 348); --color-paper-3: oklch(92% 0.035 348);
+  --color-ink: oklch(22% 0.06 348); --color-ink-2: oklch(35% 0.08 348); --color-muted: oklch(45% 0.06 348); --color-rule: oklch(22% 0.06 348 / 0.22);
+  --color-deep: oklch(21% 0.055 345); --color-on-deep: oklch(95% 0.02 348); --color-on-deep-2: oklch(84% 0.05 348);
+  --color-accent: oklch(45% 0.17 358); --color-accent-2: oklch(39% 0.16 358); --color-accent-ink: oklch(98% 0.01 348); --color-focus-paper: oklch(42% 0.18 358); --color-focus: var(--color-focus-paper);
+  --shadow-peek: 0 18px 40px -12px oklch(22% 0.06 348 / 0.55);
+  --font-display: "Quilon", "Arial Black", system-ui, sans-serif; --font-body: "Switzer", system-ui, sans-serif;
+  --radius-tile: 3px; --radius-card: 8px; --radius-pill: 999px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-color: var(--color-muted) var(--color-paper); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-ink); color: var(--color-paper); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-synthesis: none; letter-spacing: -0.02em; line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h2 { font-size: var(--text-section); }
+p, ol, dl, dd { margin: 0; padding: 0; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+img { display: block; max-width: 100%; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+.wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    .glass {
-      background: var(--glass);
-      -webkit-backdrop-filter: blur(22px) saturate(170%);
-      backdrop-filter: blur(22px) saturate(170%);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      box-shadow: inset 0 1px 0 var(--highlight), var(--shadow);
-    }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill);
+  background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; transform: none; }
+.btn.quiet { background: transparent; border-color: var(--color-ink); color: var(--color-ink); }
+.btn.quiet:hover { background: var(--color-ink); color: var(--color-paper); }
 
-    nav { position: sticky; top: 12px; z-index: 10; margin: 12px auto 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 10px 18px; border-radius: 999px; }
-    .brand { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
-    .brand span { color: var(--muted); font-weight: 500; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px;
-      border-radius: 999px; border: 1px solid transparent; background: var(--ink); color: var(--bg);
-      font: 600 0.92rem/1 Figtree, sans-serif; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.5; cursor: default; transform: none; }
-    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+.top { position: sticky; top: 0; z-index: 300; background: var(--color-paper); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; min-height: var(--nav-h); }
+.brand { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-sm); text-decoration: none; }
+.brand b { font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+.brand span { font-size: var(--text-sm); }
 
-    .bento {
-      display: grid; gap: 14px; padding: 28px 0 14px;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-areas: "hero hero" "chat chat" "m1 m2" "m3 m4" "steps steps";
-    }
-    @media (min-width: 960px) {
-      .bento {
-        grid-template-columns: repeat(6, 1fr);
-        grid-template-areas: "hero hero hero hero chat chat" "m1 m1 m2 m3 chat chat" "m4 steps steps steps chat chat";
-      }
-    }
-    .cell { padding: 24px; min-width: 0; }
+/* Hero: the script hangs the homepages around .pitch and moves it to the middle of the opening it leaves. */
+.hero { position: relative; height: calc(100svh - var(--nav-h)); min-height: 620px; max-height: 960px; }
+.hero .wall { position: absolute; inset: 0 var(--gutter) var(--gutter); }
+.pitch { position: absolute; left: var(--x, 12%); top: var(--y, 24%); width: min(52rem, 60%); z-index: 1; }
+.pitch h1 { font-size: var(--text-display); }
+.pitch p { max-width: 40ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.tile { position: absolute; left: 0; top: 0; border-radius: var(--radius-tile); background-repeat: no-repeat; cursor: pointer; }
+.peek { position: absolute; left: 0; top: 0; z-index: 10; border-radius: var(--radius-card); overflow: hidden; background: var(--color-deep); color: var(--color-on-deep); box-shadow: var(--shadow-peek); pointer-events: none; opacity: 0; }
+.peek img { width: 100%; aspect-ratio: 9 / 5; object-fit: cover; background-repeat: no-repeat; }
+.peek p { padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .hero { grid-area: hero; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 32px; }
-    .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 15ch; }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 52ch; margin-top: 16px; }
-    .hero .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.work { background: var(--color-paper-2); padding-block: var(--space-4xl); }
+.work header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; margin-bottom: var(--space-2xl); }
+.work header p { max-width: 46ch; }
+.work header p + p { margin-top: var(--space-xs); }
+.gallery { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-xl); align-items: start; }
+.trades { position: sticky; top: calc(var(--nav-h) + var(--space-lg)); display: grid; justify-items: start; }
+.trade { display: flex; align-items: baseline; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) 0; border: 0; background: none; color: var(--color-muted); font: 700 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.015em; text-align: left; cursor: pointer; }
+.trade span { font: 400 var(--text-sm)/1 var(--font-body); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.trade:hover, .trade:active { color: var(--color-ink); }
+.trade[aria-pressed="true"] { color: var(--color-accent); }
+.demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap); }
+.card { display: block; text-decoration: none; }
+.shot { position: relative; aspect-ratio: 9 / 5; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-3); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 0.25)); pointer-events: none; }
+.card h3 { margin-top: var(--space-md); font: 600 1.1875rem/1.3 var(--font-body); letter-spacing: -0.01em; }
+.card p { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.note { grid-column: 1 / -1; padding-block: var(--space-2xl); font-size: var(--text-lead); }
+.more { margin-top: var(--space-2xl); }
 
-    .metric { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-    .metric b { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-    .metric p { color: var(--muted); font-size: 0.9rem; }
-    .m1 { grid-area: m1; } .m2 { grid-area: m2; } .m3 { grid-area: m3; } .m4 { grid-area: m4; }
-    .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+.phones { background: var(--color-deep); color: var(--color-on-deep); padding-block: var(--space-4xl); --color-focus: var(--color-on-deep); }
+.phones .wrap > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--gap); margin-bottom: var(--space-2xl); }
+.phones p { font-size: var(--text-lead); color: var(--color-on-deep-2); }
+.pages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.pages a { display: block; aspect-ratio: 390 / 844; overflow: hidden; border-radius: 14px; }
+.pages img { width: 100%; height: auto; }
 
-    .steps { grid-area: steps; display: grid; gap: 14px; }
-    .steps h2 { font-size: 1.15rem; font-weight: 600; }
-    .steps ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; counter-reset: s; }
-    .steps li { counter-increment: s; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--glass-strong); font-size: 0.9rem; color: var(--muted); }
-    .steps li::before { content: "0" counter(s); display: block; font: 500 0.75rem "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 6px; }
-    .steps li strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.deal { padding-block: var(--space-4xl); }
+.deal .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.price b { display: block; font: 700 var(--text-figure)/0.8 var(--font-display); letter-spacing: -0.05em; margin-left: -0.03em; }
+.price span { display: block; margin-top: var(--space-xl); font: 700 var(--text-title)/1.2 var(--font-display); }
+.deal ol { margin-top: var(--space-xl); padding-left: 1.4em; display: grid; gap: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; }
+.deal li::marker { font-family: var(--font-display); font-weight: 700; }
+.deal li strong { display: block; font-weight: 600; }
 
-    /* Lead-qualifying assistant: a scripted conversation that ends in the same site-request webhook as a form would. */
-    .chat { grid-area: chat; display: flex; flex-direction: column; padding: 0; overflow: hidden; height: 600px; }
-    @media (min-width: 960px) { .chat { height: auto; min-height: 600px; } }
-    .chat header { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
-    .avatar { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-    .chat header strong { display: block; font-size: 0.95rem; }
-    .chat header small { color: var(--muted); font-size: 0.8rem; }
-    .log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 0.93rem; line-height: 1.45; animation: rise 0.25s ease both; overflow-wrap: anywhere; }
-    .msg.bot { align-self: flex-start; background: var(--glass-strong); border: 1px solid var(--border); border-bottom-left-radius: 6px; }
-    .msg.me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 6px; }
-    .msg.typing { color: var(--faint); letter-spacing: 0.2em; }
-    .summary { align-self: stretch; display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--glass-strong); font-size: 0.86rem; animation: rise 0.25s ease both; }
-    .summary div { display: flex; justify-content: space-between; gap: 12px; }
-    .summary dt { color: var(--muted); }
-    .summary dd { text-align: right; font-weight: 500; overflow-wrap: anywhere; }
-    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 12px; }
-    .chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--ink); font: 500 0.88rem Figtree, sans-serif; cursor: pointer; }
-    a.chip { display: inline-flex; align-items: center; text-decoration: none; }
-    .chip:hover { border-color: var(--accent); color: var(--accent); }
-    .chip.primary { background: var(--ink); color: var(--bg); border-color: transparent; }
-    .composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
-    .composer input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--ink); font: 400 1rem Figtree, sans-serif; }
-    .composer input:disabled { opacity: 0.5; }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Lead-qualifying assistant: a scripted conversation that ends in the same site-request webhook as a form would. */
+.ask { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--space-3xl); --color-focus: var(--color-accent-ink); }
+.ask .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
+.ask .lead { margin-top: var(--space-lg); font-size: var(--text-lead); max-width: 34ch; }
+.chat { display: flex; flex-direction: column; height: min(600px, 80svh); min-height: 480px; overflow: hidden; border-radius: 16px; background: var(--color-paper-2); color: var(--color-ink); --color-focus: var(--color-focus-paper); }
+.chat h3 { padding: var(--space-lg) var(--space-lg) var(--space-sm); font-size: var(--text-title); }
+.log { flex: 1; overflow-y: auto; padding: var(--space-xs) var(--space-lg) var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+.msg { max-width: 85%; padding: var(--space-sm) var(--space-md); border-radius: 14px; line-height: 1.45; overflow-wrap: anywhere; animation: rise var(--dur-short) var(--ease-out); }
+.msg.bot { align-self: flex-start; background: var(--color-paper-3); }
+.msg.me { align-self: flex-end; background: var(--color-ink); color: var(--color-paper-2); }
+.summary { display: grid; gap: var(--space-xs); padding: var(--space-md) 0; border-block: 1px solid var(--color-rule); font-size: var(--text-sm); }
+.summary div { display: flex; justify-content: space-between; gap: var(--space-md); }
+.summary dt { color: var(--color-muted); }
+.summary dd { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+@keyframes rise { from { transform: translateY(6px); } }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding: 0 var(--space-lg) var(--space-md); }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.chip:hover { background: var(--color-paper-3); }
+.chip:active { transform: translateY(1px); }
+.chip.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.chip.primary:hover { background: var(--color-accent-2); }
+.composer { display: flex; gap: var(--space-xs); padding: var(--space-md) var(--space-lg) var(--space-lg); }
+.composer input { flex: 1; min-width: 0; min-height: 48px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); }
+.composer input::placeholder { color: var(--color-muted); }
+.composer input:disabled { background: var(--color-paper-3); color: var(--color-muted); cursor: not-allowed; }
 
-    section.work { padding: 64px 0 80px; }
-    .work > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 22px; }
-    .work h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; }
-    .work > header p { color: var(--muted); max-width: 46ch; }
-    .demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
-    @media (min-width: 960px) { .demos .card:first-child { grid-column: span 2; } }
-    .card { display: flex; flex-direction: column; text-decoration: none; overflow: hidden; transition: transform 0.2s ease; }
-    .card:hover { transform: translateY(-3px); }
-    .shot { position: relative; aspect-ratio: 9 / 5; overflow: hidden; margin: 8px 8px 0; border-radius: 15px; border: 1px solid var(--border); background: var(--glass-strong); }
-    .shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 0.25)); pointer-events: none; }
-    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .more { display: flex; margin: 24px auto 0; }
-    .more[hidden] { display: none; }
-    .card .body { padding: 16px 18px 18px; display: grid; gap: 10px; }
-    .card h3 { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; }
-    .card dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 18px; font-size: 0.82rem; }
-    .card dt { color: var(--faint); }
-    .card dd { font-weight: 500; }
-    .card .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
-    .card .open { font-size: 0.88rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
-    .note { grid-column: 1 / -1; padding: 40px 20px; text-align: center; color: var(--muted); }
-    .skeleton .shot { animation: pulse 1.4s ease-in-out infinite; }
-    .skeleton h3 { background: var(--border); color: transparent; border-radius: 8px; }
-    @keyframes pulse { 50% { opacity: 0.5; } }
+.foot { background: var(--color-deep); color: var(--color-on-deep); padding-block: var(--space-xl); --color-focus: var(--color-on-deep); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
+.foot nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 
-    footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.88rem; }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-    footer a { text-decoration: none; color: var(--ink); font-weight: 500; }
+@media (max-width: 75rem) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 60rem) {
+  :root { --gutter: 20px; --gap: 16px; --space-4xl: 80px; --space-3xl: 64px; --nav-h: 64px; --tile-gap: 4px; }
+  .hero { height: auto; min-height: 0; max-height: none; }
+  .hero .wall { position: relative; inset: auto; height: 44svh; min-height: 300px; margin-block: var(--space-xl) var(--gutter); }
+  .pitch { position: static; width: auto; padding-top: var(--space-lg); }
+  .work header, .gallery, .deal .wrap, .ask .wrap { grid-template-columns: minmax(0, 1fr); }
+  .gallery { gap: var(--space-lg); }
+  .trades { position: static; display: flex; gap: var(--space-lg); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; }
+  .trade { flex: none; white-space: nowrap; }
+  .pages { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(60vw, 260px); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .pages li { scroll-snap-align: start; }
+  .foot .wrap { flex-direction: column; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 40rem) { .demos { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .brand span { display: none; } .chat { height: min(600px, 84svh); } .chat h3, .log { padding-inline: var(--space-md); } .chips, .composer { padding-inline: var(--space-md); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"client_category":"showcase","client_name":"Basil Jose preview"});window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 (function(){
@@ -202,116 +186,279 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WR7DQZ54"></script>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="glass">
-      <a class="brand" href="./">Basil Jose <span>· Web &amp; Automation</span></a>
-      <a class="btn" href="#chat" data-agent-trigger>Get a concept</a>
-    </nav>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><b>Basil Jose</b> <span>Web &amp; Automation</span></a>
+      <a class="btn quiet" href="#chat" data-agent-trigger>Get a concept</a>
+    </div>
+  </header>
 
-    <main class="bento">
-      <section class="glass cell hero" aria-labelledby="hero-title">
-        <div>
-          <h1 id="hero-title">Your reviews are great. Your website should <em>prove it.</em></h1>
-          <p>I build mobile-first websites for local businesses in Kochi, and you see a working homepage before you pay anything.</p>
-        </div>
+  <main>
+    <section class="hero wrap" id="hero" aria-labelledby="hero-title">
+      <div class="pitch" id="pitch">
+        <h1 id="hero-title">Your reviews are great. Your website should prove it.</h1>
+        <p>I build mobile-first websites for local businesses in Kochi, and you see a working homepage before you pay anything.</p>
         <div class="actions">
           <a class="btn" href="#chat" data-agent-trigger>Start the 1-minute chat</a>
-          <a class="btn ghost" href="#work">Browse live concepts</a>
+          <a class="btn quiet" href="#work">Browse live concepts</a>
         </div>
-      </section>
-
-      <div class="glass cell metric m1">
-        <span class="mono"><span class="live-dot" aria-hidden="true"></span>LIVE NOW</span>
-        <div><b id="demo-count">–</b><p>homepage concepts online today</p></div>
       </div>
-      <div class="glass cell metric m2">
-        <span class="mono">COST</span>
-        <div><b>₹0</b><p>to see your concept</p></div>
-      </div>
-      <div class="glass cell metric m3">
-        <span class="mono">DESIGN</span>
-        <div><b>6</b><p>styles matched to your trade</p></div>
-      </div>
-      <div class="glass cell metric m4">
-        <span class="mono">BUILT FOR</span>
-        <div><b>📱</b><p>phones first: call, WhatsApp, map</p></div>
-      </div>
-
-      <section class="glass cell steps" aria-labelledby="steps-title">
-        <h2 id="steps-title">How it works</h2>
-        <ol>
-          <li><strong>Tell me about you</strong>Your listing, reviews and services shape the page.</li>
-          <li><strong>Get a live link</strong>A real homepage you can open on your phone.</li>
-          <li><strong>Decide</strong>Go live on your domain with booking and Google SEO.</li>
-        </ol>
-      </section>
-
-      <section class="glass chat" id="chat" aria-labelledby="chat-title">
-        <header>
-          <div class="avatar" aria-hidden="true">B</div>
-          <div><strong id="chat-title">Concept assistant</strong><small>Answers in about a minute · goes straight to Basil</small></div>
-        </header>
-        <div class="log" id="log" role="log" aria-live="polite"></div>
-        <div class="chips" id="chips"></div>
-        <form class="composer" id="composer">
-          <label class="sr" for="reply">Your reply</label>
-          <input id="reply" autocomplete="off" maxlength="200" disabled />
-          <button class="btn" type="submit" disabled>Send</button>
-        </form>
-      </section>
-    </main>
+      <!-- A picture of the concepts listed below, so it is hidden from screen readers and the tab order. -->
+      <div class="wall" id="wall" aria-hidden="true"></div>
+    </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
-      <header>
-        <h2 id="work-title">Live concepts</h2>
-        <p>Each card is a working page built for a real local business. Open one on your phone to see it the way their customers would.</p>
-      </header>
-      <div class="demos" id="demos" aria-live="polite">
-        <div class="glass card skeleton" aria-hidden="true"><div class="shot"></div><div class="body"><h3>Loading concept</h3></div></div>
-        <div class="glass card skeleton" aria-hidden="true"><div class="shot"></div><div class="body"><h3>Loading concept</h3></div></div>
+      <div class="wrap">
+        <header>
+          <h2 id="work-title"><span id="demo-count"></span> live concepts</h2>
+          <div>
+            <p>Each one is a working page built for a real local business. Open one on your phone to see it the way their customers would.</p>
+            <p>6 styles matched to your trade.</p>
+          </div>
+        </header>
+        <div class="gallery">
+          <div class="trades" id="trades" role="group" aria-label="Show concepts by trade"></div>
+          <div>
+            <div class="demos" id="demos"><p class="note">Loading concepts…</p></div>
+            <button class="btn quiet more" id="more" type="button" hidden>Show more concepts</button>
+            <p class="sr" id="shown" role="status"></p>
+          </div>
+        </div>
       </div>
-      <button class="btn ghost more" id="more" type="button" hidden>Show more concepts</button>
     </section>
-  </div>
 
-  <footer>
+    <section class="phones" id="phones" aria-labelledby="phones-title">
+      <div class="wrap">
+        <div>
+          <h2 id="phones-title">Built for phones first</h2>
+          <p>Call, WhatsApp, map.</p>
+        </div>
+        <ul class="pages">
+          <li><a href="demos/cafe-17-kochi-ddqdzrhy/" target="_blank" rel="noopener"><img src="assets/phone-cafe.webp" width="585" height="2535" loading="lazy" alt="Café 17 homepage on a phone" /></a></li>
+          <li><a href="demos/kazhichaalo-family-restaurant-muvattupuzha-hnwbgaxs/" target="_blank" rel="noopener"><img src="assets/phone-meals.webp" width="585" height="2535" loading="lazy" alt="Kazhichaalo? Family Restaurant homepage on a phone" /></a></li>
+          <li><a href="demos/creo-homes-kochi-escnzojg/" target="_blank" rel="noopener"><img src="assets/phone-homes.webp" width="585" height="2535" loading="lazy" alt="Creo Homes homepage on a phone" /></a></li>
+          <li><a href="demos/smiji-s-beauty-hub-kochi-dbyg0v7c/" target="_blank" rel="noopener"><img src="assets/phone-parlour.webp" width="585" height="2535" loading="lazy" alt="Smiji's Beauty Hub homepage on a phone" /></a></li>
+          <li><a href="demos/cosmo-dental-clinic-ernakulam-rgqjm8ne/" target="_blank" rel="noopener"><img src="assets/phone-dental.webp" width="585" height="2535" loading="lazy" alt="Cosmo Dental Clinic homepage on a phone" /></a></li>
+          <li><a href="demos/neeve-kochi-cqtwnstk/" target="_blank" rel="noopener"><img src="assets/phone-beauty.webp" width="585" height="2535" loading="lazy" alt="Neeve homepage on a phone" /></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="deal" aria-labelledby="steps-title">
+      <div class="wrap">
+        <p class="price"><b>₹0</b> <span>to see your concept</span></p>
+        <div>
+          <h2 id="steps-title">How it works</h2>
+          <ol>
+            <li><strong>Tell me about you</strong>Your listing, reviews and services shape the page.</li>
+            <li><strong>Get a live link</strong>A real homepage you can open on your phone.</li>
+            <li><strong>Decide</strong>Go live on your domain with booking and Google SEO.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="ask" id="chat" aria-labelledby="ask-title">
+      <div class="wrap">
+        <div>
+          <h2 id="ask-title">Get a concept for your business</h2>
+          <p class="lead">Answers in about a minute, and it goes straight to Basil.</p>
+        </div>
+        <div class="chat">
+          <h3 id="chat-title">Concept assistant</h3>
+          <div class="log" id="log" role="log" aria-live="polite" aria-labelledby="chat-title" tabindex="0"></div>
+          <div class="chips" id="chips"></div>
+          <form class="composer" id="composer">
+            <label class="sr" for="reply">Your reply</label>
+            <input id="reply" autocomplete="off" maxlength="200" disabled />
+            <button class="btn" type="submit" disabled>Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
     <div class="wrap">
-      <span>© Basil Jose · Web &amp; Automation Architect · Kochi</span>
-      <span><a href="https://wa.me/919645565454" rel="noopener">WhatsApp</a> · <a href="mailto:hello@basiljose.tech">hello@basiljose.tech</a></span>
+      <span>© Basil Jose, Web &amp; Automation Architect, Kochi</span>
+      <nav aria-label="Contact"><a href="https://wa.me/919645565454" rel="noopener">WhatsApp</a> <a href="mailto:hello@basiljose.tech">hello@basiljose.tech</a></nav>
     </div>
   </footer>
 
-  <script>
+  <script type="module">
     // Slugs of every folder under demos/. GitHub Pages builds this file on each push (see demos.json), so it is never edited by hand.
     const DEMOS_INDEX = "demos.json";
-    const PAGE_SIZE = 24;
+    // Titles and wall picture of the concepts known when _tools/build-wall.mjs last ran. Newer concepts work without it.
+    const WALL_INDEX = "assets/concepts.json";
+    const PAGE_SIZE = matchMedia("(max-width: 40rem)").matches ? 8 : 24; // one column on a phone, so fewer at a time
     const REQUEST_WEBHOOK = "https://n8n.basiljose.tech/webhook/site-request";
     const PREVIEW_WIDTH = 1280;
     const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    // The page is complete without the animation library: if it fails to load, nothing moves and everything works.
+    const motion = import("./assets/anime-4.5.0.esm.min.js").catch(() => null);
+
+    // ---------- the wall ----------
+    const wall = document.getElementById("wall");
+    const pitch = document.getElementById("pitch");
+    const MAX_TILES = 144;
+    let opening = null; // the gap in the wall where the pitch sits
+    let hung = null; // { cols, rows, concepts } once loaded
+
+    // Picks the biggest tile that still fits up to MAX_TILES around the pitch, and returns the cells left free.
+    function plan() {
+      const W = wall.clientWidth, H = wall.clientHeight;
+      const gap = parseFloat(getComputedStyle(wall).getPropertyValue("--tile-gap"));
+      const around = getComputedStyle(pitch).position === "absolute";
+      const pw = pitch.offsetWidth + 48, ph = pitch.offsetHeight + 40;
+      let best = null;
+      for (let cols = 5; cols <= 20; cols++) {
+        const w = (W - (cols - 1) * gap) / cols;
+        const rows = Math.max(1, Math.round((H + gap) / (w / 1.8 + gap)));
+        const h = (H - (rows - 1) * gap) / rows;
+        const hole = around ? { w: Math.ceil((pw + gap) / (w + gap)), h: Math.ceil((ph + gap) / (h + gap)) } : { w: 0, h: 0 };
+        hole.x = cols - hole.w > 3 ? 2 : 1;
+        hole.y = Math.floor((rows - hole.h) / 2);
+        const cells = [];
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          if (c >= hole.x && c < hole.x + hole.w && r >= hole.y && r < hole.y + hole.h) continue;
+          cells.push([c * (w + gap), r * (h + gap)]);
+        }
+        const limit = around ? MAX_TILES : 60;
+        if (best && cells.length > limit) break;
+        best = { w, h, gap, cells, hole };
+        if (cells.length > limit) break;
+      }
+      opening = null;
+      if (around) {
+        const { hole, w, h } = best;
+        const boxH = hole.h * (h + gap) - gap;
+        opening = { left: hole.x * (w + gap), right: (hole.x + hole.w) * (w + gap), top: hole.y * (h + gap), bottom: (hole.y + hole.h) * (h + gap) };
+        pitch.style.setProperty("--x", `${wall.offsetLeft + hole.x * (w + gap) + 24}px`);
+        pitch.style.setProperty("--y", `${wall.offsetTop + hole.y * (h + gap) + (boxH - pitch.offsetHeight) / 2}px`);
+      }
+      return best;
+    }
+
+    function hang() {
+      const { w, h, cells } = plan();
+      if (!hung) return [];
+      const { cols, rows, concepts } = hung;
+      const sheet = w * devicePixelRatio > 140 ? "assets/wall.webp" : "assets/wall-small.webp";
+      const n = Math.min(cells.length, concepts.length);
+      const tiles = cells.slice(0, n).map(([x, y], i) => {
+        const c = concepts[Math.floor(i * concepts.length / n)];
+        const t = el("div", { className: "tile" });
+        t.dataset.slug = c.slug;
+        t.style.cssText = `width:${w}px;height:${h}px;left:${x}px;top:${y}px;background-image:url(${sheet});background-size:${cols * 100}% ${rows * 100}%;background-position:${(c.at % cols) / (cols - 1) * 100}% ${Math.floor(c.at / cols) / (rows - 1) * 100}%`;
+        return t;
+      });
+      wall.replaceChildren(...tiles, peek);
+      return tiles;
+    }
+
+    // Pointing at a tile brings that homepage forward.
+    const peekImg = el("img", { alt: "" });
+    const peekName = el("p");
+    const peek = el("div", { className: "peek" }, peekImg, peekName);
+    let peeked = null;
+    async function showPeek(tile) {
+      if (tile === peeked) return;
+      peeked = tile;
+      const lib = await motion;
+      if (tile !== peeked) return;
+      if (!tile) return lib && !still.matches ? lib.animate(peek, { opacity: 0, scale: 0.9, duration: 140, ease: "out(3)" }) : (peek.style.opacity = 0);
+      const c = hung.concepts.find(x => x.slug === tile.dataset.slug);
+      // The small picture from the wall shows at once; the sharp one covers it when it arrives.
+      for (const p of ["backgroundImage", "backgroundSize", "backgroundPosition"]) peekImg.style[p] = tile.style[p];
+      peekImg.src = `demos/${c.slug}/preview.jpg`;
+      peekName.textContent = describe(c.title, c.slug).name;
+      peek.style.width = `${tile.offsetWidth * 2 + 5}px`;
+      const [pw, ph] = [peek.offsetWidth, peek.offsetHeight];
+      let x = Math.min(Math.max(tile.offsetLeft + tile.offsetWidth / 2 - pw / 2, 0), wall.clientWidth - pw);
+      let y = Math.min(Math.max(tile.offsetTop + tile.offsetHeight / 2 - ph / 2, 0), wall.clientHeight - ph);
+      // Keep it off the headline: a tile beside the opening opens outwards, away from it.
+      const o = opening;
+      if (o && x + pw > o.left && x < o.right && y + ph > o.top && y < o.bottom) {
+        if (tile.offsetLeft < o.left && tile.offsetTop + tile.offsetHeight > o.top && tile.offsetTop < o.bottom) x = Math.max(0, o.left - pw);
+        else if (tile.offsetLeft >= o.right - 1) x = o.right;
+        else y = tile.offsetTop < o.top ? Math.max(0, o.top - ph) : Math.min(o.bottom, wall.clientHeight - ph);
+      }
+      if (!lib || still.matches) return void (peek.style.cssText = `width:${pw}px;opacity:1;transform:translate(${x}px,${y}px)`);
+      lib.utils.set(peek, { translateX: x, translateY: y });
+      lib.animate(peek, { opacity: [0, 1], scale: [0.45, 1], duration: 320, ease: "out(4)" });
+    }
+    if (matchMedia("(hover: hover)").matches) {
+      wall.addEventListener("pointerover", e => showPeek(e.target.closest(".tile")));
+      wall.addEventListener("pointerleave", () => showPeek(null));
+    }
+    wall.addEventListener("click", e => {
+      const tile = e.target.closest(".tile");
+      if (tile) window.open(`demos/${tile.dataset.slug}/`, "_blank", "noopener");
+    });
+
+    // The homepages arrive as a loose swarm and settle into colour order, once.
+    async function settle(tiles) {
+      const lib = await motion;
+      if (!lib || still.matches || !tiles.length || scrollY > innerHeight) return;
+      const cx = wall.clientWidth / 2, cy = wall.clientHeight / 2;
+      lib.animate(tiles, {
+        translateX: { from: (t, i) => cx - t.offsetLeft + Math.cos(i * 2.4) * cx * Math.sqrt((i + 1) / tiles.length) * 1.1 },
+        translateY: { from: (t, i) => cy - t.offsetTop + Math.sin(i * 2.4) * cy * Math.sqrt((i + 1) / tiles.length) * 1.1 },
+        rotate: { from: (t, i) => ((i * 37) % 50) - 25 },
+        scale: { from: 0.7 },
+        duration: 1100, delay: lib.stagger(2), ease: "inOut(4)",
+        onComplete: () => tiles.forEach(t => { t.style.transform = ""; }),
+      });
+    }
+
+    let width = innerWidth;
+    addEventListener("resize", () => {
+      if (innerWidth === width && !matchMedia("(hover: hover)").matches) return; // a phone's address bar sliding away is not a resize
+      width = innerWidth;
+      peeked = null;
+      hang();
+    });
+    plan();
+    document.fonts.ready.then(() => { if (!hung) plan(); }); // once hung, loadDemos lays it out
 
     // ---------- live concepts ----------
     const demos = document.getElementById("demos");
     const more = document.getElementById("more");
+    const trades = document.getElementById("trades");
     const resize = new ResizeObserver(entries => {
       for (const e of entries) e.target.style.setProperty("--s", e.contentRect.width / PREVIEW_WIDTH);
     });
 
+    // First match wins, so the order matters: "Home & Office Interior Design" is interiors, not an office.
+    const TRADES = [
+      ["Dental clinics", /dent(al|ist|o)|smile|braces/i],
+      ["Beauty and hair", /salon|beauty|hair|make-?up|makeover|parlour/i],
+      ["Cafés and food", /caf[eé]|coffee|restaurant|shawarma|steak|patisserie/i],
+      ["Interiors and homes", /interior|architect|builder|carpent|curtain|hardware|home/i],
+      ["Coworking", /co-?\s?work|workspace|business (centre|bureau)|office/i],
+      ["Everything else", /./],
+    ];
+
     function note(text) {
-      demos.replaceChildren(el("div", { className: "glass note", textContent: text }));
+      demos.replaceChildren(el("p", { className: "note", textContent: text }));
     }
 
-    // Name and tagline come from the demo page's own <title> ("Name | Tagline"), falling back to the folder slug.
-    // The title is in the first 200 bytes, so only the start of each page is downloaded.
-    async function describe(slug) {
-      const fallback = { name: slug.replace(/-[a-z0-9]{8}$/, "").replace(/-/g, " "), tagline: "Homepage concept" };
+    // Name and tagline come from the demo page's own <title>: "Name | Tagline", or "Name, Area".
+    function describe(title, slug) {
+      const [name, tagline] = title.split(/\s+[|–—-]\s+/);
+      if (tagline) return { name, tagline };
+      const [first, ...rest] = title.split(/,\s+|:\s+/);
+      return { name: first || slug.replace(/-[a-z0-9]{8}$/, "").replace(/-/g, " "), tagline: rest.join(", ") || "Homepage concept" };
+    }
+
+    // Only for a concept newer than the wall index. The title is in the first 200 bytes, so only the start of the page is downloaded.
+    async function fetchTitle(slug) {
       try {
         const res = await fetch(`demos/${slug}/`, { headers: { Range: "bytes=0-2047" } });
-        if (!res.ok) return fallback;
-        const title = new DOMParser().parseFromString(await res.text(), "text/html").title.trim();
-        const [name, tagline] = title.split(/\s+[|–—-]\s+/);
-        return name ? { name, tagline: tagline || fallback.tagline } : fallback;
+        return res.ok ? new DOMParser().parseFromString(await res.text(), "text/html").title.trim() : "";
       } catch {
-        return fallback;
+        return "";
       }
     }
 
@@ -324,50 +471,97 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     }
 
     // textContent only: demo titles are LLM-written, so they never reach innerHTML.
-    function card(slug, { name, tagline }) {
+    function card({ slug, title }) {
+      const { name, tagline } = describe(title, slug);
       // loading comes before src, or the browser starts the download before it knows the image is lazy.
-      const img = el("img", { loading: "lazy", decoding: "async", alt: "", src: `demos/${slug}/preview.jpg` });
+      const img = el("img", { loading: "lazy", decoding: "async", alt: "", width: 1008, height: 560, src: `demos/${slug}/preview.jpg` });
       const shot = el("div", { className: "shot" }, img);
       img.onerror = () => { img.replaceWith(liveFrame(slug)); resize.observe(shot); };
-      const [type, ...place] = tagline.split(/\s+in\s+/i);
-      const facts = el("dl", {},
-        el("dt", { textContent: "Type" }), el("dt", { textContent: "Area" }), el("dt", { textContent: "Status" }),
-        el("dd", { textContent: type }), el("dd", { textContent: place.join(" in ") || "Kochi" }), el("dd", { textContent: "Live" }),
-      );
-      const foot = el("div", { className: "foot" },
-        el("span", { className: "mono", textContent: `/demos/${slug.slice(0, 18)}…` }),
-        el("span", { className: "open", textContent: "Open ↗" }),
-      );
-      return el("a", { className: "glass card", href: `demos/${slug}/`, target: "_blank", rel: "noopener" },
-        shot, el("div", { className: "body" }, el("h3", { textContent: name }), facts, foot));
+      return el("a", { className: "card", href: `demos/${slug}/`, target: "_blank", rel: "noopener" },
+        shot, el("h3", { textContent: name }), el("p", { textContent: tagline }));
+    }
+
+    // Cards that stay on screen slide to their new place; new ones grow in.
+    async function rearrange(cards) {
+      const before = new Map([...demos.children].map(n => [n, n.getBoundingClientRect()]));
+      demos.replaceChildren(...cards);
+      const lib = await motion;
+      if (!lib || still.matches) return;
+      lib.utils.remove(cards); // a quick second click interrupts the first slide
+      for (const n of cards) n.style.transform = "";
+      for (const n of cards) {
+        const now = n.getBoundingClientRect(), was = before.get(n);
+        if (now.top > innerHeight && (!was || was.top > innerHeight)) continue;
+        // All three every time: anime.js remembers the last value of any it is not given, such as a half-finished scale.
+        lib.animate(n, {
+          translateX: [was ? was.left - now.left : 0, 0], translateY: [was ? was.top - now.top : 0, 0], scale: [was ? 1 : 0.92, 1],
+          duration: was ? 520 : 420, ease: "out(4)",
+        });
+      }
     }
 
     async function loadDemos() {
-      const count = document.getElementById("demo-count");
       try {
-        const res = await fetch(DEMOS_INDEX);
+        const [res, known] = await Promise.all([
+          fetch(DEMOS_INDEX),
+          fetch(WALL_INDEX).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        ]);
         if (!res.ok) throw new Error(`${DEMOS_INDEX} ${res.status}`);
         const slugs = (await res.json()).sort();
-        count.textContent = slugs.length;
+        document.getElementById("demo-count").textContent = slugs.length || "";
         if (!slugs.length) return note("The first concepts are on their way.");
-        let shown = 0;
-        const showNext = async () => {
-          more.disabled = true;
-          const batch = slugs.slice(shown, shown + PAGE_SIZE);
-          const details = await Promise.all(batch.map(describe));
-          if (!shown) demos.replaceChildren();
-          demos.append(...batch.map((slug, i) => card(slug, details[i])));
-          shown += batch.length;
-          more.disabled = false;
-          more.hidden = shown >= slugs.length;
+
+        const live = new Set(slugs);
+        const titles = new Map(known?.concepts);
+        if (known) {
+          hung = { cols: known.cols, rows: known.rows, concepts: known.concepts.map(([slug, title], at) => ({ slug, title, at })).filter(c => live.has(c.slug)) };
+          document.fonts.ready.then(() => settle(hang()));
+        }
+
+        const all = await Promise.all(slugs.map(async slug => {
+          const title = titles.get(slug) || await fetchTitle(slug);
+          return { slug, title, trade: TRADES.find(([, match]) => match.test(title || slug) || match.source === ".")[0] };
+        }));
+        const cards = new Map();
+        const cardOf = c => cards.get(c.slug) || cards.set(c.slug, card(c)).get(c.slug);
+        let list = all, shown = PAGE_SIZE;
+        const render = () => {
+          more.hidden = shown >= list.length;
+          document.getElementById("shown").textContent = `Showing ${Math.min(shown, list.length)} of ${list.length} concepts`;
+          return rearrange(list.slice(0, shown).map(cardOf));
         };
-        more.onclick = showNext;
-        await showNext();
+        more.onclick = () => {
+          const next = list[shown];
+          shown += PAGE_SIZE;
+          render();
+          cardOf(next).focus({ preventScroll: true });
+        };
+
+        const groups = [["All trades", all], ...TRADES.map(([name]) => [name, all.filter(c => c.trade === name)])].filter(([, l]) => l.length);
+        trades.replaceChildren(...groups.map(([name, l]) => {
+          const b = el("button", { type: "button", className: "trade", ariaPressed: String(l === all) }, name, " ", el("span", { textContent: l.length }));
+          b.onclick = () => {
+            for (const other of trades.children) other.ariaPressed = String(other === b);
+            list = l;
+            shown = PAGE_SIZE;
+            const top = document.querySelector(".gallery").getBoundingClientRect().top;
+            render();
+            if (top < 0) document.querySelector(".gallery").scrollIntoView({ behavior: "instant" });
+          };
+          return b;
+        }));
+        await render();
       } catch (err) {
         console.error("Could not list demos", err);
         note("The concepts could not load right now. Please refresh in a minute.");
       }
     }
+
+    // ---------- phones: each page scrolls inside its frame as the visitor scrolls ----------
+    motion.then(lib => {
+      if (!lib || still.matches) return;
+      lib.animate(".pages img", { translateY: ["0%", "-50%"], ease: "linear", autoplay: lib.onScroll({ target: ".pages", enter: "bottom top", leave: "top bottom", sync: 0.6 }) });
+    });
 
     // ---------- lead-qualifying assistant ----------
     // Scripted questions (no model call): each answer fills one field of the site-request webhook body.
@@ -387,10 +581,11 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     const sendBtn = composer.querySelector("button");
     let answers = {};
     let step = 0;
+    let engaged = false; // the reply box takes focus only once the visitor has started, never on page load
 
     const scroll = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
     const say = (text, who) => { log.append(el("div", { className: `msg ${who}`, textContent: text })); scroll(); };
-    const setInput = on => { reply.disabled = !on; sendBtn.disabled = !on; if (on) reply.focus({ preventScroll: true }); };
+    const setInput = on => { reply.disabled = !on; sendBtn.disabled = !on; if (on && engaged) reply.focus({ preventScroll: true }); };
     const setChips = (list, onPick) => {
       chips.replaceChildren(...list.map(([label, cls]) => el("button", { type: "button", className: `chip ${cls || ""}`, textContent: label, onclick: () => onPick(label) })));
       scroll(); // chips shrink the log, so keep the latest message in view
@@ -399,7 +594,7 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     async function bot(text) {
       setInput(false);
       chips.replaceChildren();
-      const dots = el("div", { className: "msg bot typing", textContent: "•••" });
+      const dots = el("div", { className: "msg bot typing", textContent: "…" });
       log.append(dots); scroll();
       await new Promise(r => setTimeout(r, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550));
       dots.remove();
@@ -415,6 +610,7 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     }
 
     async function answer(raw) {
+      engaged = true;
       const text = String(raw).trim().slice(0, 200);
       const s = STEPS[step];
       if (!text) return;
@@ -447,7 +643,7 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
         const res = await fetch(REQUEST_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
         if (!res.ok) throw new Error(`webhook ${res.status}`);
         window.dataLayer.push({ event: "site_request_submitted", event_category: "lead", event_label: answers.Business_Type });
-        await bot("Sent! Basil will reach out with your concept link, usually within a few days. 🎉");
+        await bot("Sent! Basil will reach out with your concept link, usually within a few days.");
         setChips([["Browse live concepts"]], () => document.getElementById("work").scrollIntoView());
       } catch (err) {
         console.error("Request failed", err);
@@ -469,6 +665,17 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     }
 
     composer.addEventListener("submit", event => { event.preventDefault(); answer(reply.value); });
+
+    for (const link of document.querySelectorAll("[data-agent-trigger]")) {
+      link.addEventListener("click", () => {
+        engaged = true;
+        // Only once the page has stopped: focusing earlier cancels the smooth scroll. The timer covers browsers without scrollend.
+        let done = false;
+        const focus = () => { if (!done) { done = true; reply.focus({ preventScroll: true }); } };
+        addEventListener("scrollend", focus, { once: true });
+        setTimeout(focus, 1500);
+      });
+    }
 
     loadDemos();
     ask();
