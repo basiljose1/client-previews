@@ -1,0 +1,17 @@
+---
+layout: null
+---
+{%- comment -%}
+Built by GitHub Pages (Jekyll) on every push: one entry per demos/<slug>/index.html.
+Nothing to edit when a demo is added or removed. Do not add a .nojekyll file: it would stop this from being built.
+{%- endcomment -%}
+{%- assign sep = "" -%}
+[
+{%- for file in site.static_files -%}
+  {%- assign parts = file.path | split: "/" -%}
+  {%- if parts.size == 4 and parts[1] == "demos" and parts[3] == "index.html" -%}
+    {{ sep }}{{ parts[2] | jsonify }}
+    {%- assign sep = "," -%}
+  {%- endif -%}
+{%- endfor -%}
+]

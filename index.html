@@ -158,8 +158,11 @@
     @media (min-width: 960px) { .demos .card:first-child { grid-column: span 2; } }
     .card { display: flex; flex-direction: column; text-decoration: none; overflow: hidden; transition: transform 0.2s ease; }
     .card:hover { transform: translateY(-3px); }
-    .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; margin: 8px 8px 0; border-radius: 15px; border: 1px solid var(--border); background: var(--glass-strong); }
+    .shot { position: relative; aspect-ratio: 9 / 5; overflow: hidden; margin: 8px 8px 0; border-radius: 15px; border: 1px solid var(--border); background: var(--glass-strong); }
     .shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 0.25)); pointer-events: none; }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .more { display: flex; margin: 24px auto 0; }
+    .more[hidden] { display: none; }
     .card .body { padding: 16px 18px 18px; display: grid; gap: 10px; }
     .card h3 { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; }
     .card dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 18px; font-size: 0.82rem; }
@@ -267,6 +270,7 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
         <div class="glass card skeleton" aria-hidden="true"><div class="shot"></div><div class="body"><h3>Loading concept</h3></div></div>
         <div class="glass card skeleton" aria-hidden="true"><div class="shot"></div><div class="body"><h3>Loading concept</h3></div></div>
       </div>
+      <button class="btn ghost more" id="more" type="button" hidden>Show more concepts</button>
     </section>
   </div>
 
@@ -278,14 +282,16 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
   </footer>
 
   <script>
-    // Demos are folders under demos/ in the client-previews repo; build-spec-site adds them, so this list is never edited by hand.
-    const REPO_DEMOS_API = "https://api.github.com/repos/basiljose1/client-previews/contents/demos";
+    // Slugs of every folder under demos/. GitHub Pages builds this file on each push (see demos.json), so it is never edited by hand.
+    const DEMOS_INDEX = "demos.json";
+    const PAGE_SIZE = 24;
     const REQUEST_WEBHOOK = "https://n8n.basiljose.tech/webhook/site-request";
     const PREVIEW_WIDTH = 1280;
     const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
     // ---------- live concepts ----------
     const demos = document.getElementById("demos");
+    const more = document.getElementById("more");
     const resize = new ResizeObserver(entries => {
       for (const e of entries) e.target.style.setProperty("--s", e.contentRect.width / PREVIEW_WIDTH);
     });
@@ -295,10 +301,11 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     }
 
     // Name and tagline come from the demo page's own <title> ("Name | Tagline"), falling back to the folder slug.
+    // The title is in the first 200 bytes, so only the start of each page is downloaded.
     async function describe(slug) {
       const fallback = { name: slug.replace(/-[a-z0-9]{8}$/, "").replace(/-/g, " "), tagline: "Homepage concept" };
       try {
-        const res = await fetch(`demos/${slug}/`);
+        const res = await fetch(`demos/${slug}/`, { headers: { Range: "bytes=0-2047" } });
         if (!res.ok) return fallback;
         const title = new DOMParser().parseFromString(await res.text(), "text/html").title.trim();
         const [name, tagline] = title.split(/\s+[|–—-]\s+/);
@@ -308,13 +315,20 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
       }
     }
 
-    // textContent only: demo titles are LLM-written, so they never reach innerHTML.
-    function card(slug, { name, tagline }) {
-      const frame = el("iframe", { src: `demos/${slug}/`, loading: "lazy", tabIndex: -1, title: "" });
+    // Older demos have no preview.jpg: show the live page, scaled down, instead.
+    function liveFrame(slug) {
+      const frame = el("iframe", { loading: "lazy", src: `demos/${slug}/`, tabIndex: -1, title: "" });
       frame.setAttribute("aria-hidden", "true");
       frame.setAttribute("scrolling", "no");
-      const shot = el("div", { className: "shot" }, frame);
-      resize.observe(shot);
+      return frame;
+    }
+
+    // textContent only: demo titles are LLM-written, so they never reach innerHTML.
+    function card(slug, { name, tagline }) {
+      // loading comes before src, or the browser starts the download before it knows the image is lazy.
+      const img = el("img", { loading: "lazy", decoding: "async", alt: "", src: `demos/${slug}/preview.jpg` });
+      const shot = el("div", { className: "shot" }, img);
+      img.onerror = () => { img.replaceWith(liveFrame(slug)); resize.observe(shot); };
       const [type, ...place] = tagline.split(/\s+in\s+/i);
       const facts = el("dl", {},
         el("dt", { textContent: "Type" }), el("dt", { textContent: "Area" }), el("dt", { textContent: "Status" }),
@@ -331,13 +345,24 @@ document.addEventListener('submit',function(e){var f=e.target;track('form_submit
     async function loadDemos() {
       const count = document.getElementById("demo-count");
       try {
-        const res = await fetch(REPO_DEMOS_API, { headers: { Accept: "application/vnd.github+json" } });
-        const slugs = res.status === 404 ? [] : res.ok ? (await res.json()).filter(f => f.type === "dir").map(f => f.name) : null;
-        if (!slugs) throw new Error(`GitHub ${res.status}`);
+        const res = await fetch(DEMOS_INDEX);
+        if (!res.ok) throw new Error(`${DEMOS_INDEX} ${res.status}`);
+        const slugs = (await res.json()).sort();
         count.textContent = slugs.length;
         if (!slugs.length) return note("The first concepts are on their way.");
-        const details = await Promise.all(slugs.map(describe));
-        demos.replaceChildren(...slugs.map((slug, i) => card(slug, details[i])));
+        let shown = 0;
+        const showNext = async () => {
+          more.disabled = true;
+          const batch = slugs.slice(shown, shown + PAGE_SIZE);
+          const details = await Promise.all(batch.map(describe));
+          if (!shown) demos.replaceChildren();
+          demos.append(...batch.map((slug, i) => card(slug, details[i])));
+          shown += batch.length;
+          more.disabled = false;
+          more.hidden = shown >= slugs.length;
+        };
+        more.onclick = showNext;
+        await showNext();
       } catch (err) {
         console.error("Could not list demos", err);
         note("The concepts could not load right now. Please refresh in a minute.");
