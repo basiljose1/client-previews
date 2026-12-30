@@ -1,9 +1,11 @@
-# Publishes the site from main, only when started by hand:
+# Publishes the site from main on every push, or by hand:
 # GitHub > Actions > "Deploy site" > Run workflow.
-# Needs Settings > Pages > Source set to "GitHub Actions"; that also stops the build on every push.
+# Needs Settings > Pages > Source set to "GitHub Actions"; that also turns off GitHub's own build on push.
 name: Deploy site
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,6 +14,7 @@ permissions:
   id-token: write
 
 # One deploy at a time; never cut off one that is already running.
+# During a burst of pushes only the newest waiting run is kept, and it publishes everything.
 concurrency:
   group: pages
   cancel-in-progress: false

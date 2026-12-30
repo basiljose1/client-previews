@@ -4,8 +4,8 @@ This folder starts with an underscore, so GitHub Pages does not publish it.
 
 ## Publish the site
 
-Pushing to `main` does not update the live site. When ready, on GitHub open Actions > Deploy site > Run workflow.
-One run publishes everything pushed so far. This needs Settings > Pages > Source set to "GitHub Actions".
+Every push to `main` publishes the site. To publish without a push, on GitHub open Actions > Deploy site > Run workflow.
+Either way, one run publishes everything pushed so far. This needs Settings > Pages > Source set to "GitHub Actions".
 
 ## Switch the landing page style
 
@@ -25,7 +25,7 @@ git commit -m "Switch landing page style"
 git push
 ```
 
-Then publish it (see above). Only `index.html` changes, so the concepts in `demos/` are untouched.
+The push publishes it (see above). Only `index.html` changes, so the concepts in `demos/` are untouched.
 Any edits made to `index.html` since its tag was saved are replaced; save a new tag first to keep them.
 
 Keep the `assets/` folder: `style-clean` needs it.
