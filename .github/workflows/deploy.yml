@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # to find the last successful deploy
   pages: write
   id-token: write
 
@@ -22,10 +23,26 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      slugs: ${{ steps.changed.outputs.slugs }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
+          # Full history, without old file contents, to compare with the last deploy.
+          fetch-depth: 0
+          filter: blob:none
+      # Compares with the last successful deploy, not the last push, because runs can be skipped in a burst.
+      - name: Find new and updated concepts
+        id: changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(gh run list --workflow deploy.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // empty' || true)
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=HEAD~1; fi
+          slugs=$(git diff --no-renames --name-only "$base" HEAD -- demos/ | cut -d/ -f2 | sort -u |
+            while read -r slug; do if [ -f "demos/$slug/index.html" ]; then echo "$slug"; fi; done | xargs)
+          echo "slugs=$slugs" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v6
       # Jekyll is needed: it fills in demos.json and leaves out _tools.
       - uses: actions/jekyll-build-pages@v1
@@ -43,3 +60,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Shown at the end of the log and on the run's Summary page.
+      - name: Show website URLs
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          SLUGS: ${{ needs.build.outputs.slugs }}
+        run: |
+          site="https://${SITE#*://}"
+          site="${site%/}"
+          {
+            echo "### Published"
+            echo
+            for slug in $SLUGS; do echo "- $site/demos/$slug/"; done
+            echo "- All concepts: $site/"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
